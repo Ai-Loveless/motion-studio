@@ -1,0 +1,8773 @@
+{
+ "version": "0.10.1@fc16bfe43ea4+7c53606d",
+ "groups": {
+  "layout": [
+   {
+    "key": "center",
+    "name": "中央",
+    "tags": [
+     "glitch",
+     "calm",
+     "pop",
+     "editorial",
+     "emotional",
+     "horror"
+    ],
+    "needs": null
+   },
+   {
+    "key": "mixed",
+    "name": "大小ミックス",
+    "tags": [
+     "calm",
+     "pop",
+     "editorial",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "vcols",
+    "name": "縦書き",
+    "tags": [
+     "glitch",
+     "calm",
+     "editorial",
+     "emotional",
+     "horror"
+    ],
+    "needs": null
+   },
+   {
+    "key": "marquee",
+    "name": "流れる帯",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "tile",
+    "name": "敷き詰め",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "scatter",
+    "name": "散らし",
+    "tags": [
+     "glitch",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "ring",
+    "name": "円環",
+    "tags": [
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "wave",
+    "name": "波の軌跡",
+    "tags": [
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "huge",
+    "name": "画面突き抜け",
+    "tags": [
+     "glitch",
+     "pop",
+     "graphic",
+     "emotional",
+     "horror"
+    ],
+    "needs": null
+   },
+   {
+    "key": "labels",
+    "name": "ラベル貼り",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "condensed",
+    "name": "縦長圧縮",
+    "tags": [
+     "glitch",
+     "graphic",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "gloss",
+    "name": "注釈",
+    "tags": [
+     "calm",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "type",
+    "name": "タイプ",
+    "tags": [
+     "calm",
+     "editorial",
+     "horror"
+    ],
+    "needs": null
+   },
+   {
+    "key": "diag",
+    "name": "斜め帯",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "circle",
+    "name": "円窓",
+    "tags": [
+     "calm",
+     "graphic",
+     "editorial",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "stack",
+    "name": "残像スタック",
+    "tags": [
+     "glitch",
+     "calm",
+     "editorial",
+     "emotional",
+     "horror"
+    ],
+    "needs": null
+   },
+   {
+    "key": "pill",
+    "name": "カプセル",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "hrFlashlight",
+    "name": "懐中電灯",
+    "tags": [
+     "horror",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrDoorGap",
+    "name": "扉の隙間",
+    "tags": [
+     "horror",
+     "editorial"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrWallScrawl",
+    "name": "壁の落書き",
+    "tags": [
+     "horror",
+     "glitch"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrCctv",
+    "name": "監視モニター",
+    "tags": [
+     "horror",
+     "glitch",
+     "editorial"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrOuija",
+    "name": "降霊盤",
+    "tags": [
+     "horror"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrMissing",
+    "name": "尋ね人",
+    "tags": [
+     "horror",
+     "editorial"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrWrongOne",
+    "name": "一字だけ違う",
+    "tags": [
+     "horror",
+     "editorial",
+     "calm"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrRisingDark",
+    "name": "闇から這い出る",
+    "tags": [
+     "horror",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrRedacted",
+    "name": "黒塗り文書",
+    "tags": [
+     "horror",
+     "editorial"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrStaticTv",
+    "name": "砂嵐のテレビ",
+    "tags": [
+     "horror",
+     "glitch"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrSpiritPhoto",
+    "name": "心霊写真",
+    "tags": [
+     "horror",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrWrongShadow",
+    "name": "影が違う",
+    "tags": [
+     "horror",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "knSlamStack",
+    "name": "積み上げ",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knQuarterTurn",
+    "name": "直角ターン",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knSwapCenter",
+    "name": "入れ替わり",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knZoomDive",
+    "name": "文字へ潜る",
+    "tags": [
+     "pop",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knFlowSnap",
+    "name": "流れて整列",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knSeesaw",
+    "name": "シーソー",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knTypeSlam",
+    "name": "タイプ→スラム",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knRhythmCuts",
+    "name": "語のカット割り",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knPathRide",
+    "name": "ループ軌道",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knGearWords",
+    "name": "歯車",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knCollide",
+    "name": "正面衝突",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knTumble",
+    "name": "箱転がし",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knReflow",
+    "name": "縦から横へ",
+    "tags": [
+     "editorial",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knPadGrid",
+    "name": "パッド",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "lowerThird",
+    "name": "下部テロップ",
+    "tags": [
+     "editorial",
+     "calm",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "corners",
+    "name": "対角配置",
+    "tags": [
+     "graphic",
+     "editorial",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "staircase",
+    "name": "階段",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "zigzag",
+    "name": "ジグザグ",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "arcTop",
+    "name": "虹の弧",
+    "tags": [
+     "pop",
+     "emotional",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "spiral",
+    "name": "螺旋",
+    "tags": [
+     "emotional",
+     "graphic",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "gridCells",
+    "name": "升目",
+    "tags": [
+     "graphic",
+     "editorial",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "dropCap",
+    "name": "大きな頭文字",
+    "tags": [
+     "editorial",
+     "emotional",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "justified",
+    "name": "版面",
+    "tags": [
+     "editorial",
+     "calm",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "frameBox",
+    "name": "額縁",
+    "tags": [
+     "editorial",
+     "calm",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "bubble",
+    "name": "吹き出し",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "subtitleBar",
+    "name": "字幕帯",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "ticker",
+    "name": "ティッカー",
+    "tags": [
+     "pop",
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "splitScreen",
+    "name": "二分割",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "mirror",
+    "name": "鏡像",
+    "tags": [
+     "calm",
+     "emotional",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "sideways",
+    "name": "縦倒し",
+    "tags": [
+     "editorial",
+     "graphic",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "edgeFrame",
+    "name": "外周",
+    "tags": [
+     "graphic",
+     "editorial",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "perspective",
+    "name": "奥行き",
+    "tags": [
+     "graphic",
+     "emotional",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "hanko",
+    "name": "落款",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "genkou",
+    "name": "原稿用紙",
+    "tags": [
+     "calm",
+     "editorial",
+     "emotional"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "panels",
+    "name": "コマ割り",
+    "tags": [
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "filmstrip",
+    "name": "フィルム",
+    "tags": [
+     "emotional",
+     "calm",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "quote",
+    "name": "引用",
+    "tags": [
+     "editorial",
+     "emotional",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "ruler",
+    "name": "寸法線",
+    "tags": [
+     "graphic",
+     "editorial",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "searchBar",
+    "name": "検索窓",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "chat",
+    "name": "チャット",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "notification",
+    "name": "通知",
+    "tags": [
+     "pop",
+     "emotional",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "ticket",
+    "name": "チケット",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "rain",
+    "name": "文字の雨",
+    "tags": [
+     "glitch",
+     "graphic",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "hanging",
+    "name": "吊り下げ",
+    "tags": [
+     "pop",
+     "calm",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "orbit",
+    "name": "周回",
+    "tags": [
+     "calm",
+     "graphic",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "tunnel",
+    "name": "トンネル",
+    "tags": [
+     "glitch",
+     "graphic",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "wordCloud",
+    "name": "ワードクラウド",
+    "tags": [
+     "pop",
+     "editorial",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "bounceLine",
+    "name": "跳ねる",
+    "tags": [
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "elastic",
+    "name": "ゴム",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "crossBands",
+    "name": "交差帯",
+    "tags": [
+     "graphic",
+     "pop",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "stickerBomb",
+    "name": "ステッカー",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "neon",
+    "name": "ネオン",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "keycaps",
+    "name": "キーキャップ",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "bubbles",
+    "name": "泡",
+    "tags": [
+     "pop",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "slotMachine",
+    "name": "スロット",
+    "tags": [
+     "pop",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "flipBoard",
+    "name": "パタパタ",
+    "tags": [
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "credits",
+    "name": "エンドロール",
+    "tags": [
+     "calm",
+     "editorial",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "zoomRepeat",
+    "name": "連続拡大",
+    "tags": [
+     "glitch",
+     "emotional",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "splitHalves",
+    "name": "上下割り",
+    "tags": [
+     "graphic",
+     "glitch",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "columnsBig",
+    "name": "大小縦組",
+    "tags": [
+     "editorial",
+     "calm",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "circleWords",
+    "name": "同心円",
+    "tags": [
+     "graphic",
+     "calm",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "dotMatrix",
+    "name": "ドット表示",
+    "tags": [
+     "graphic",
+     "glitch",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "depthStack",
+    "name": "奥行き重ね",
+    "tags": [
+     "graphic",
+     "emotional",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "typeSpecimen",
+    "name": "書体見本",
+    "tags": [
+     "editorial",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "kanjiFocus",
+    "name": "一字強調",
+    "tags": [
+     "emotional",
+     "editorial",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "halfVertical",
+    "name": "縦横混植",
+    "tags": [
+     "editorial",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "curtain",
+    "name": "幕",
+    "tags": [
+     "emotional",
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "equalizer",
+    "name": "イコライザー",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "tape",
+    "name": "テープ",
+    "tags": [
+     "pop",
+     "editorial",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "magazine",
+    "name": "見開き",
+    "tags": [
+     "editorial",
+     "calm",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "headlineDeck",
+    "name": "見出しとリード",
+    "tags": [
+     "editorial",
+     "graphic",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "contents",
+    "name": "目次",
+    "tags": [
+     "editorial",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "footnote",
+    "name": "脚注",
+    "tags": [
+     "editorial",
+     "calm",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "proofread",
+    "name": "校正刷り",
+    "tags": [
+     "editorial",
+     "graphic",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "numbered",
+    "name": "番号付き",
+    "tags": [
+     "graphic",
+     "editorial",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "poster",
+    "name": "ポスター",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "swissGrid",
+    "name": "スイスグリッド",
+    "tags": [
+     "graphic",
+     "editorial",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "dictionary",
+    "name": "辞書",
+    "tags": [
+     "editorial",
+     "calm",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "ema",
+    "name": "絵馬",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "ransom",
+    "name": "切り抜き文字",
+    "tags": [
+     "pop",
+     "glitch",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "newspaper",
+    "name": "新聞",
+    "tags": [
+     "editorial",
+     "graphic",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "vinyl",
+    "name": "レコード",
+    "tags": [
+     "emotional",
+     "pop",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "cassette",
+    "name": "カセット",
+    "tags": [
+     "emotional",
+     "pop",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "bookSpine",
+    "name": "背表紙",
+    "tags": [
+     "calm",
+     "editorial",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "polaroid",
+    "name": "ポラロイド",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "stampSheet",
+    "name": "切手シート",
+    "tags": [
+     "pop",
+     "graphic",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "postcard",
+    "name": "はがき",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "letterPaper",
+    "name": "便箋",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "calendar",
+    "name": "カレンダー",
+    "tags": [
+     "pop",
+     "editorial",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "chochin",
+    "name": "提灯",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "routeMap",
+    "name": "路線図",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "stationSign",
+    "name": "駅名標",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "noren",
+    "name": "暖簾",
+    "tags": [
+     "calm",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "tanzaku",
+    "name": "短冊",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "omikuji",
+    "name": "おみくじ",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "kakejiku",
+    "name": "掛け軸",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "shoji",
+    "name": "障子",
+    "tags": [
+     "calm",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "clapper",
+    "name": "カチンコ",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "warningLabel",
+    "name": "警告ラベル",
+    "tags": [
+     "graphic",
+     "glitch",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "priceTag",
+    "name": "値札",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "nameTag",
+    "name": "名札",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "stickyNotes",
+    "name": "付箋",
+    "tags": [
+     "pop",
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "karuta",
+    "name": "かるた札",
+    "tags": [
+     "pop",
+     "emotional",
+     "editorial"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "cube",
+    "name": "立方体",
+    "tags": [
+     "graphic",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "cylinder",
+    "name": "円筒",
+    "tags": [
+     "graphic",
+     "calm",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "flipCards",
+    "name": "カードめくり",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "accordion",
+    "name": "蛇腹",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "flag",
+    "name": "はためく旗",
+    "tags": [
+     "emotional",
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "ribbon",
+    "name": "リボン",
+    "tags": [
+     "pop",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "pendulum",
+    "name": "振り子",
+    "tags": [
+     "calm",
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "pile",
+    "name": "文字の山",
+    "tags": [
+     "pop",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "blocks",
+    "name": "積み木",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "balloons",
+    "name": "文字風船",
+    "tags": [
+     "pop",
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "magnets",
+    "name": "マグネット",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "tiles",
+    "name": "文字タイル",
+    "tags": [
+     "pop",
+     "editorial",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "bulbs",
+    "name": "電球サイン",
+    "tags": [
+     "pop",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "ledScroll",
+    "name": "電光掲示板",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "billboard",
+    "name": "看板",
+    "tags": [
+     "pop",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "crowdBubbles",
+    "name": "吹き出しの群れ",
+    "tags": [
+     "pop",
+     "emotional",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "crossword",
+    "name": "クロスワード",
+    "tags": [
+     "editorial",
+     "graphic",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "wordSearch",
+    "name": "文字探し",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "puzzle",
+    "name": "パズル",
+    "tags": [
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "shadowPlay",
+    "name": "影絵",
+    "tags": [
+     "emotional",
+     "calm",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "kaleido",
+    "name": "万華鏡",
+    "tags": [
+     "glitch",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "dominoes",
+    "name": "ドミノ",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "burst",
+    "name": "ドカン",
+    "tags": [
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "fisheye",
+    "name": "魚眼レンズ",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "wall",
+    "name": "壁面パース",
+    "tags": [
+     "graphic",
+     "editorial",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "origami",
+    "name": "折り紙",
+    "tags": [
+     "calm",
+     "pop",
+     "emotional"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "zipper",
+    "name": "ジッパー",
+    "tags": [
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "sliceStack",
+    "name": "スライス積層",
+    "tags": [
+     "glitch",
+     "graphic",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "glitchGrid",
+    "name": "グリッチ格子",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "mosaicTiles",
+    "name": "タイル画",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "maskReveal",
+    "name": "文字窓",
+    "tags": [
+     "graphic",
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "contour",
+    "name": "等高線",
+    "tags": [
+     "calm",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "halftoneBig",
+    "name": "網点巨大文字",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "stencil",
+    "name": "ステンシル",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "tyKeySplit",
+    "name": "大字挟み",
+    "tags": [
+     "editorial",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyCropGiant",
+    "name": "見切れ大文字",
+    "tags": [
+     "graphic",
+     "editorial",
+     "pop"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyCross",
+    "name": "十字組",
+    "tags": [
+     "graphic",
+     "editorial"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyBandHide",
+    "name": "帯隠れ",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyRuby",
+    "name": "ルビ振り",
+    "tags": [
+     "editorial",
+     "calm",
+     "emotional"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyBaseline",
+    "name": "罫線組",
+    "tags": [
+     "editorial",
+     "calm",
+     "graphic"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyScaleSteps",
+    "name": "級数上げ",
+    "tags": [
+     "graphic",
+     "editorial",
+     "pop"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyJustify",
+    "name": "幅揃え",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyIndexTable",
+    "name": "一覧表",
+    "tags": [
+     "editorial",
+     "graphic",
+     "calm"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tySplitType",
+    "name": "断ち割り",
+    "tags": [
+     "graphic",
+     "glitch",
+     "pop"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyErode",
+    "name": "削り反復",
+    "tags": [
+     "emotional",
+     "editorial",
+     "calm"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyVRuler",
+    "name": "縦目盛り",
+    "tags": [
+     "editorial",
+     "calm",
+     "graphic"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyFullTrack",
+    "name": "全幅字送り",
+    "tags": [
+     "editorial",
+     "calm",
+     "graphic"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyStatCount",
+    "name": "字数表示",
+    "tags": [
+     "editorial",
+     "graphic"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyMargin",
+    "name": "余白",
+    "tags": [
+     "calm",
+     "editorial",
+     "emotional"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyRotBlock",
+    "name": "回転ブロック",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tySquare",
+    "name": "方形組",
+    "tags": [
+     "graphic",
+     "editorial",
+     "pop"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyLineFocus",
+    "name": "行中強調",
+    "tags": [
+     "editorial",
+     "emotional",
+     "calm"
+    ],
+    "needs": "typo"
+   }
+  ],
+  "enter": [
+   {
+    "key": "cut",
+    "name": "カット",
+    "tags": [],
+    "needs": null
+   },
+   {
+    "key": "assemble",
+    "name": "分解→集合",
+    "tags": [
+     "glitch",
+     "calm",
+     "editorial",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "slice",
+    "name": "スライス",
+    "tags": [
+     "glitch",
+     "graphic",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "type",
+    "name": "タイプ",
+    "tags": [
+     "calm",
+     "editorial",
+     "horror"
+    ],
+    "needs": null
+   },
+   {
+    "key": "pop",
+    "name": "ポップ",
+    "tags": [
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "drop",
+    "name": "落下",
+    "tags": [
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "stretch",
+    "name": "伸縮",
+    "tags": [
+     "glitch",
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "wipe",
+    "name": "ワイプ",
+    "tags": [
+     "calm",
+     "graphic",
+     "editorial",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "blur",
+    "name": "ブラー",
+    "tags": [
+     "calm",
+     "editorial",
+     "emotional",
+     "horror"
+    ],
+    "needs": null
+   },
+   {
+    "key": "spin",
+    "name": "回転",
+    "tags": [
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "flicker",
+    "name": "点滅",
+    "tags": [
+     "glitch",
+     "horror"
+    ],
+    "needs": null
+   },
+   {
+    "key": "scramble",
+    "name": "スクランブル",
+    "tags": [
+     "glitch",
+     "horror"
+    ],
+    "needs": null
+   },
+   {
+    "key": "zoom",
+    "name": "ズーム",
+    "tags": [
+     "glitch",
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "riseMask",
+    "name": "下から出現",
+    "tags": [
+     "editorial",
+     "graphic",
+     "calm",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "dropMask",
+    "name": "上から出現",
+    "tags": [
+     "editorial",
+     "graphic",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "slideL",
+    "name": "左からスライド",
+    "tags": [
+     "editorial",
+     "calm",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "slideR",
+    "name": "右からスライド",
+    "tags": [
+     "editorial",
+     "graphic",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "slideWhole",
+    "name": "全体スライド",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "flipX",
+    "name": "縦軸フリップ",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "flipY",
+    "name": "横軸フリップ",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "domino",
+    "name": "ドミノ",
+    "tags": [
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "fold",
+    "name": "折り開き",
+    "tags": [
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "unroll",
+    "name": "巻き開き",
+    "tags": [
+     "calm",
+     "editorial",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "strokeDraw",
+    "name": "線画から塗り",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "outlineFill",
+    "name": "輪郭→塗り",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "splitJoin",
+    "name": "上下合体",
+    "tags": [
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "vSlice",
+    "name": "縦スライス",
+    "tags": [
+     "graphic",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "shutter",
+    "name": "シャッター",
+    "tags": [
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "iris",
+    "name": "アイリス",
+    "tags": [
+     "pop",
+     "emotional",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "diagWipe",
+    "name": "斜めワイプ",
+    "tags": [
+     "graphic",
+     "editorial",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "blinds",
+    "name": "ブラインド",
+    "tags": [
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "checker",
+    "name": "市松",
+    "tags": [
+     "graphic",
+     "glitch",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "randomOrder",
+    "name": "ランダム順",
+    "tags": [
+     "pop",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "bounceBig",
+    "name": "大ジャンプ",
+    "tags": [
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "squashDrop",
+    "name": "潰れて着地",
+    "tags": [
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "rubber",
+    "name": "ゴム伸び",
+    "tags": [
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "glitchIn",
+    "name": "グリッチ出現",
+    "tags": [
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "echoIn",
+    "name": "残像集束",
+    "tags": [
+     "graphic",
+     "emotional",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "whip",
+    "name": "ホイップ",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "skewIn",
+    "name": "スキュー",
+    "tags": [
+     "editorial",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "trackIn",
+    "name": "字間収束",
+    "tags": [
+     "calm",
+     "editorial",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "trackOut",
+    "name": "字間拡張",
+    "tags": [
+     "calm",
+     "editorial",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "blurStagger",
+    "name": "ブラー段差",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "fadeStagger",
+    "name": "字ごとフェード",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "waveIn",
+    "name": "波立ち",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "spiralIn",
+    "name": "螺旋集合",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "zoomOut",
+    "name": "巨大→等倍",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "resolve",
+    "name": "解読",
+    "tags": [
+     "glitch",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "magnet",
+    "name": "磁石",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "inkBleed",
+    "name": "にじみ",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "neonOn",
+    "name": "ネオン点灯",
+    "tags": [
+     "glitch",
+     "emotional",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "cursorSweep",
+    "name": "カーソル掃引",
+    "tags": [
+     "editorial",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "stamp",
+    "name": "スタンプ",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "springIn",
+    "name": "バネ",
+    "tags": [
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "pendulum",
+    "name": "振り子",
+    "tags": [
+     "pop",
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "rollIn",
+    "name": "転がり",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "slingshot",
+    "name": "パチンコ",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "rockSettle",
+    "name": "ぐらぐら着地",
+    "tags": [
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "bounceBall",
+    "name": "バウンドボール",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "snapRail",
+    "name": "スナップ整列",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "fanOpen",
+    "name": "扇開き",
+    "tags": [
+     "emotional",
+     "graphic",
+     "calm"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "cylinder",
+    "name": "円筒回転",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "shuffle",
+    "name": "シャッフル",
+    "tags": [
+     "pop",
+     "glitch",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "stopMotion",
+    "name": "コマ撮り",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "ripple",
+    "name": "波紋",
+    "tags": [
+     "emotional",
+     "calm",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "zipper",
+    "name": "ジッパー",
+    "tags": [
+     "graphic",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "zoomAlt",
+    "name": "交互ズーム",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "tiltUp",
+    "name": "起立",
+    "tags": [
+     "graphic",
+     "editorial",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "stickerPeel",
+    "name": "シール貼り",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "crumple",
+    "name": "くしゃ戻り",
+    "tags": [
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "noteUnfold",
+    "name": "手紙開き",
+    "tags": [
+     "emotional",
+     "calm",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "tornJoin",
+    "name": "破れ合わせ",
+    "tags": [
+     "graphic",
+     "emotional",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "splitFlap",
+    "name": "パタパタ",
+    "tags": [
+     "glitch",
+     "editorial",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "overexpose",
+    "name": "露出オーバー",
+    "tags": [
+     "emotional",
+     "pop",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "glint",
+    "name": "グリント",
+    "tags": [
+     "editorial",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "loupe",
+    "name": "ルーペ",
+    "tags": [
+     "editorial",
+     "pop",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "filmFeed",
+    "name": "フィルム送り",
+    "tags": [
+     "emotional",
+     "glitch",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "backlight",
+    "name": "逆光",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "lightLeak",
+    "name": "光漏れ",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "heatHaze",
+    "name": "陽炎",
+    "tags": [
+     "emotional",
+     "calm",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "crtOn",
+    "name": "CRT電源",
+    "tags": [
+     "glitch",
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "interlace",
+    "name": "インターレース",
+    "tags": [
+     "glitch",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "loadingBar",
+    "name": "ローディング",
+    "tags": [
+     "graphic",
+     "editorial",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "dither",
+    "name": "ディザ",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "odometer",
+    "name": "ドラム回転",
+    "tags": [
+     "glitch",
+     "editorial",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "matrixRain",
+    "name": "データ降下",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "hatchFill",
+    "name": "ハッチ→ベタ",
+    "tags": [
+     "graphic",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "brushReveal",
+    "name": "筆払い",
+    "tags": [
+     "emotional",
+     "editorial",
+     "calm"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "inkDrop",
+    "name": "インク滴",
+    "tags": [
+     "calm",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "quarters",
+    "name": "四方集結",
+    "tags": [
+     "graphic",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "invertBox",
+    "name": "反転抜け",
+    "tags": [
+     "graphic",
+     "editorial",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "printRegister",
+    "name": "版ズレ",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "echoCount",
+    "name": "カウントイン",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "liquidFill",
+    "name": "水位上昇",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "windBlown",
+    "name": "風に乗って",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "strokeOrder",
+    "name": "一画ずつ",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "clockWipe",
+    "name": "時計回り",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "shadowFirst",
+    "name": "影落とし",
+    "tags": [
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "bubbles",
+    "name": "泡",
+    "tags": [
+     "pop",
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "tokoroten",
+    "name": "ところてん",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "hrBlinkCreep",
+    "name": "瞬きの間に",
+    "tags": [
+     "horror",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrJumpScare",
+    "name": "飛び出し",
+    "tags": [
+     "horror",
+     "glitch",
+     "pop"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrUneasy",
+    "name": "間の悪い出現",
+    "tags": [
+     "horror",
+     "editorial"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrVhold",
+    "name": "垂直同期",
+    "tags": [
+     "horror",
+     "glitch"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrMirrorSnap",
+    "name": "鏡文字",
+    "tags": [
+     "horror",
+     "glitch"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrManifest",
+    "name": "浮かび上がる",
+    "tags": [
+     "horror",
+     "emotional",
+     "calm"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrClawReveal",
+    "name": "爪痕から",
+    "tags": [
+     "horror",
+     "graphic"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "knWordSlam",
+    "name": "語ごとスラム",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knTypeToSlam",
+    "name": "打鍵→拡大",
+    "tags": [
+     "pop",
+     "editorial",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knReplaceIn",
+    "name": "入れ替わり登場",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knHingeDrop",
+    "name": "蝶番おろし",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knLoopIn",
+    "name": "ループ入り",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knPushIn",
+    "name": "押し込み",
+    "tags": [
+     "pop",
+     "editorial",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knInertia",
+    "name": "急ブレーキ",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knWordSpin",
+    "name": "語ごと回転",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knDiveIn",
+    "name": "手前から語",
+    "tags": [
+     "pop",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knStretchOut",
+    "name": "伸び出し",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "tyKeyFirst",
+    "name": "キー字先行",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial",
+     "emotional"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyLineWipe",
+    "name": "行送りワイプ",
+    "tags": [
+     "editorial",
+     "graphic",
+     "calm"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyZoomOne",
+    "name": "一字ずつ拡大",
+    "tags": [
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyUnderLift",
+    "name": "下線から立つ",
+    "tags": [
+     "editorial",
+     "graphic",
+     "pop"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyDotGrow",
+    "name": "点から字",
+    "tags": [
+     "pop",
+     "calm",
+     "graphic"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyBracketOpen",
+    "name": "括弧が開く",
+    "tags": [
+     "editorial",
+     "graphic",
+     "pop"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyRetype",
+    "name": "打ち直し",
+    "tags": [
+     "editorial",
+     "glitch",
+     "emotional"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyRubyDrop",
+    "name": "ルビから",
+    "tags": [
+     "calm",
+     "editorial",
+     "emotional"
+    ],
+    "needs": "typo"
+   }
+  ],
+  "hold": [
+   {
+    "key": "still",
+    "name": "静止",
+    "tags": [
+     "calm",
+     "editorial",
+     "emotional",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "jitter",
+    "name": "ジッター",
+    "tags": [
+     "glitch",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "drift",
+    "name": "ドリフト",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "breathe",
+    "name": "呼吸",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "wave",
+    "name": "ウェーブ",
+    "tags": [
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "glitchtick",
+    "name": "グリッチ",
+    "tags": [
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "float",
+    "name": "ふわふわ",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "sway",
+    "name": "ゆらぎ",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "pulse",
+    "name": "脈動",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "shimmer",
+    "name": "きらめき",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "colorRun",
+    "name": "色が走る",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "rotateSlow",
+    "name": "ゆっくり回転",
+    "tags": [
+     "calm",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "trackBreathe",
+    "name": "字間の呼吸",
+    "tags": [
+     "calm",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "skewWobble",
+    "name": "斜め揺れ",
+    "tags": [
+     "pop",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "beatHop",
+    "name": "拍で跳ねる",
+    "tags": [
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "hWave",
+    "name": "横波",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "heartbeat",
+    "name": "鼓動",
+    "tags": [
+     "emotional",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "orbitSmall",
+    "name": "小さな円運動",
+    "tags": [
+     "calm",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "jelly",
+    "name": "ゼリー",
+    "tags": [
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "scanBand",
+    "name": "走査帯",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "noiseDrift",
+    "name": "ノイズ漂流",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "tilt",
+    "name": "シーソー",
+    "tags": [
+     "calm",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "zoomSlow",
+    "name": "じわ寄り",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "stretchPulse",
+    "name": "横伸び拍",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "glitchJump",
+    "name": "時々ずれる",
+    "tags": [
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "echoTrail",
+    "name": "残像を引く",
+    "tags": [
+     "emotional",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "glowFlicker",
+    "name": "灯火のゆらぎ",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "windGust",
+    "name": "突風",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "dangle",
+    "name": "ぶら下がり",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "eqBounce",
+    "name": "音圧で伸びる",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "flashBox",
+    "name": "拍で反転",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "glintSweep",
+    "name": "光沢",
+    "tags": [
+     "graphic",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "flipSwap",
+    "name": "時々裏返る",
+    "tags": [
+     "glitch",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "shadowSway",
+    "name": "影が揺れる",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "magnetJiggle",
+    "name": "磁力",
+    "tags": [
+     "pop",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "typeRattle",
+    "name": "タイプの震え",
+    "tags": [
+     "editorial",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "focusRack",
+    "name": "ピント送り",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "pluckString",
+    "name": "弦の振動",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "hrTwitch",
+    "name": "痙攣",
+    "tags": [
+     "horror",
+     "glitch"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrStare",
+    "name": "見つめる字",
+    "tags": [
+     "horror",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrLagOne",
+    "name": "遅れる一字",
+    "tags": [
+     "horror",
+     "calm"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrFlickerLight",
+    "name": "切れかけの灯",
+    "tags": [
+     "horror",
+     "glitch",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "knWordPulse",
+    "name": "語ごとの拍",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knCounterRock",
+    "name": "逆回転ゆれ",
+    "tags": [
+     "pop",
+     "calm",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knWordRide",
+    "name": "語の波乗り",
+    "tags": [
+     "calm",
+     "emotional",
+     "pop"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knTickShift",
+    "name": "刻みシフト",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knBeatLean",
+    "name": "拍で傾く",
+    "tags": [
+     "pop",
+     "glitch",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knGapBreath",
+    "name": "語間の呼吸",
+    "tags": [
+     "calm",
+     "editorial",
+     "emotional"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "tyKeyPulse",
+    "name": "一字の鼓動",
+    "tags": [
+     "emotional",
+     "pop",
+     "calm"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyReadCursor",
+    "name": "読み送り",
+    "tags": [
+     "calm",
+     "editorial",
+     "pop"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyOutlineBlink",
+    "name": "白抜き明滅",
+    "tags": [
+     "glitch",
+     "graphic",
+     "pop"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyTrackStep",
+    "name": "字間ステップ",
+    "tags": [
+     "graphic",
+     "editorial",
+     "pop"
+    ],
+    "needs": "typo"
+   }
+  ],
+  "exit": [
+   {
+    "key": "cut",
+    "name": "カット",
+    "tags": [],
+    "needs": null
+   },
+   {
+    "key": "explode",
+    "name": "爆散",
+    "tags": [
+     "glitch",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "fall",
+    "name": "崩落",
+    "tags": [
+     "glitch",
+     "emotional",
+     "horror"
+    ],
+    "needs": null
+   },
+   {
+    "key": "drift",
+    "name": "霧散",
+    "tags": [
+     "calm",
+     "editorial",
+     "emotional",
+     "horror"
+    ],
+    "needs": null
+   },
+   {
+    "key": "slice",
+    "name": "スライス退場",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "wipe",
+    "name": "ワイプ退場",
+    "tags": [
+     "calm",
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "shrink",
+    "name": "収縮",
+    "tags": [
+     "calm",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "blur",
+    "name": "ブラー退場",
+    "tags": [
+     "calm",
+     "pop",
+     "editorial",
+     "emotional",
+     "horror"
+    ],
+    "needs": null
+   },
+   {
+    "key": "stretch",
+    "name": "伸縮退場",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "scatter",
+    "name": "飛散",
+    "tags": [
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "glitch",
+    "name": "グリッチ退場",
+    "tags": [
+     "glitch",
+     "horror"
+    ],
+    "needs": null
+   },
+   {
+    "key": "sinkMask",
+    "name": "沈む",
+    "tags": [
+     "calm",
+     "editorial",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "riseOut",
+    "name": "上へ抜ける",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "slideOutL",
+    "name": "左へ流れる",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "slideOutR",
+    "name": "右へ流れる",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "flipOutX",
+    "name": "扉が閉まる",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "flipOutY",
+    "name": "パタン倒れ",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "foldOut",
+    "name": "折り畳み",
+    "tags": [
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "squash",
+    "name": "潰れる",
+    "tags": [
+     "glitch",
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "trackOutWide",
+    "name": "字間が開く",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "collapse",
+    "name": "吸い込み",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "zoomThrough",
+    "name": "手前へ抜ける",
+    "tags": [
+     "emotional",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "zoomFar",
+    "name": "奥へ遠ざかる",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "spinOut",
+    "name": "回って消える",
+    "tags": [
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "twist",
+    "name": "ねじれ",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "waveOut",
+    "name": "波で崩れる",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "blurOutStagger",
+    "name": "字ごとボケ",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "undraw",
+    "name": "線に戻る",
+    "tags": [
+     "editorial",
+     "calm",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "outlineOut",
+    "name": "塗りが抜ける",
+    "tags": [
+     "graphic",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "irisClose",
+    "name": "アイリス",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "diagWipeOut",
+    "name": "斜めワイプ",
+    "tags": [
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "blindsClose",
+    "name": "ブラインド",
+    "tags": [
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "checkerOut",
+    "name": "市松",
+    "tags": [
+     "graphic",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "splitApart",
+    "name": "上下に割れる",
+    "tags": [
+     "graphic",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "vSliceDrop",
+    "name": "縦スライス落下",
+    "tags": [
+     "graphic",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "melt",
+    "name": "溶ける",
+    "tags": [
+     "emotional",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "dissolve",
+    "name": "ほろほろ",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "backspace",
+    "name": "バックスペース",
+    "tags": [
+     "editorial",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "scrambleOut",
+    "name": "記号化",
+    "tags": [
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "glitchDissolve",
+    "name": "ブロック化",
+    "tags": [
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "echoOut",
+    "name": "残響",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "whipOut",
+    "name": "ホイップ",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "gravity",
+    "name": "重力落下",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "popOut",
+    "name": "弾ける",
+    "tags": [
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "burn",
+    "name": "焼失",
+    "tags": [
+     "emotional",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "sweepCover",
+    "name": "バーで隠す",
+    "tags": [
+     "graphic",
+     "editorial",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "shatterLite",
+    "name": "四分割飛散",
+    "tags": [
+     "pop",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "peelOff",
+    "name": "ステッカー剥がし",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "crumpleOut",
+    "name": "丸めて捨てる",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "tearOut",
+    "name": "破り捨て",
+    "tags": [
+     "emotional",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "scorchOut",
+    "name": "焦げて消える",
+    "tags": [
+     "emotional",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "overexposeOut",
+    "name": "白飛び",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "scanOut",
+    "name": "走査線消去",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "stripesOut",
+    "name": "ストライプ消去",
+    "tags": [
+     "graphic",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "halftoneOut",
+    "name": "網点に消える",
+    "tags": [
+     "graphic",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "eraserOut",
+    "name": "黒板消し",
+    "tags": [
+     "editorial",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "vacuumOut",
+    "name": "一点に吸われる",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "sandOut",
+    "name": "砂になって飛ぶ",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "shredOut",
+    "name": "シュレッダー",
+    "tags": [
+     "graphic",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "dominoOut",
+    "name": "ドミノ倒し",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "hingeOut",
+    "name": "片留めが外れる",
+    "tags": [
+     "pop",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "rocketOff",
+    "name": "打ち上げ",
+    "tags": [
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "bounceOff",
+    "name": "弾んで去る",
+    "tags": [
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "balloonOff",
+    "name": "風船で飛ぶ",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "deflateOut",
+    "name": "しぼんで飛ぶ",
+    "tags": [
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "hazeOut",
+    "name": "陽炎に消える",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "glassBreak",
+    "name": "ガラス割れ",
+    "tags": [
+     "graphic",
+     "pop",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "zipOut",
+    "name": "ジッパー",
+    "tags": [
+     "graphic",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "clapShut",
+    "name": "中央で閉じる",
+    "tags": [
+     "graphic",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "lampOff",
+    "name": "消灯",
+    "tags": [
+     "glitch",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "slotOut",
+    "name": "スロット回転",
+    "tags": [
+     "glitch",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "clockOut",
+    "name": "時計ワイプ",
+    "tags": [
+     "graphic",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "matrixOut",
+    "name": "デジタル雨",
+    "tags": [
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "tornadoOut",
+    "name": "竜巻",
+    "tags": [
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "rollUpOut",
+    "name": "巻き取る",
+    "tags": [
+     "graphic",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "snakeOut",
+    "name": "列になって去る",
+    "tags": [
+     "calm",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "flutterOut",
+    "name": "ひらひら落ちる",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "rollOff",
+    "name": "転がって去る",
+    "tags": [
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "fanClose",
+    "name": "扇を閉じる",
+    "tags": [
+     "graphic",
+     "editorial",
+     "emotional"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "rgbSplitOut",
+    "name": "色分解",
+    "tags": [
+     "glitch",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "shockOut",
+    "name": "衝撃波",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "floodOut",
+    "name": "水没",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "slashOut",
+    "name": "一刀両断",
+    "tags": [
+     "graphic",
+     "emotional",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "mosaicOut",
+    "name": "モザイク",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "scribbleOut",
+    "name": "ぐしゃぐしゃ消し",
+    "tags": [
+     "editorial",
+     "emotional",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "candleOut",
+    "name": "吹き消す",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "hrPulledDown",
+    "name": "引きずり込み",
+    "tags": [
+     "horror",
+     "glitch",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrLookBack",
+    "name": "一字残る",
+    "tags": [
+     "horror",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrTurnAway",
+    "name": "背を向ける",
+    "tags": [
+     "horror",
+     "calm",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrShiver",
+    "name": "震えて消える",
+    "tags": [
+     "horror",
+     "glitch"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrSwallow",
+    "name": "闇に呑まれる",
+    "tags": [
+     "horror",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrFlickerDie",
+    "name": "明滅して消える",
+    "tags": [
+     "horror",
+     "glitch"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrDrain",
+    "name": "滴り落ちる",
+    "tags": [
+     "horror",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "knWordKick",
+    "name": "語ごと蹴り出し",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knPushOut",
+    "name": "押し出し退場",
+    "tags": [
+     "editorial",
+     "graphic",
+     "pop"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knDiveGlyph",
+    "name": "一字へ突入",
+    "tags": [
+     "pop",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knLaunch",
+    "name": "急発進",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knWordBlink",
+    "name": "一語ずつ消灯",
+    "tags": [
+     "pop",
+     "glitch",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knCloseGap",
+    "name": "詰めて消える",
+    "tags": [
+     "editorial",
+     "graphic",
+     "pop"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knJumpCutOut",
+    "name": "ジャンプカット",
+    "tags": [
+     "pop",
+     "glitch",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knStackAway",
+    "name": "積んで落とす",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "tyStrike",
+    "name": "線で消す",
+    "tags": [
+     "editorial",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyToDot",
+    "name": "点に戻る",
+    "tags": [
+     "calm",
+     "pop",
+     "graphic"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyLineFeed",
+    "name": "改行送り",
+    "tags": [
+     "editorial",
+     "calm",
+     "graphic"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyBracketClose",
+    "name": "括弧閉じ",
+    "tags": [
+     "editorial",
+     "graphic",
+     "pop"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyToIndex",
+    "name": "番号に変わる",
+    "tags": [
+     "editorial",
+     "glitch",
+     "graphic"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyKeyLast",
+    "name": "一字残し",
+    "tags": [
+     "emotional",
+     "pop",
+     "graphic"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyUnderSink",
+    "name": "下線へ沈む",
+    "tags": [
+     "editorial",
+     "calm",
+     "graphic"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyFoldVert",
+    "name": "縦組に折れる",
+    "tags": [
+     "graphic",
+     "editorial",
+     "pop"
+    ],
+    "needs": "typo"
+   }
+  ],
+  "decor": [
+   {
+    "key": "brackets",
+    "name": "枠マーク",
+    "tags": [
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "rings",
+    "name": "座標の円",
+    "tags": [
+     "graphic",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "dots",
+    "name": "ドットの輪",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "arrows",
+    "name": "矢印",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "slash",
+    "name": "スラッシュ",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "sparks",
+    "name": "スパーク",
+    "tags": [
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "leaders",
+    "name": "引き出し線",
+    "tags": [
+     "editorial",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "waveform",
+    "name": "波形",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "barcode",
+    "name": "バーコード",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "grid",
+    "name": "グリッド",
+    "tags": [
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "stripes",
+    "name": "ストライプ",
+    "tags": [
+     "graphic",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "blobs",
+    "name": "インクの染み",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "bars",
+    "name": "荒い帯",
+    "tags": [
+     "graphic",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "shapes",
+    "name": "図形",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "counter",
+    "name": "大きな数字",
+    "tags": [
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "crosshair",
+    "name": "照準線",
+    "tags": [
+     "graphic",
+     "editorial",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "cropMarks",
+    "name": "トンボ",
+    "tags": [
+     "editorial",
+     "graphic",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "reticle",
+    "name": "ロックオン",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "radar",
+    "name": "レーダー",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "progressRing",
+    "name": "進行リング",
+    "tags": [
+     "graphic",
+     "editorial",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "timecodeBar",
+    "name": "タイムコード",
+    "tags": [
+     "editorial",
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "rulerEdge",
+    "name": "端の定規",
+    "tags": [
+     "editorial",
+     "graphic",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "dimension",
+    "name": "寸法線",
+    "tags": [
+     "editorial",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "indexNum",
+    "name": "通し番号",
+    "tags": [
+     "editorial",
+     "graphic",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "dateStamp",
+    "name": "日付写真",
+    "tags": [
+     "emotional",
+     "pop",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "qrBlock",
+    "name": "QR風ブロック",
+    "tags": [
+     "graphic",
+     "glitch",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "glitchRects",
+    "name": "グリッチ片",
+    "tags": [
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "concentricSquares",
+    "name": "同心四角",
+    "tags": [
+     "graphic",
+     "calm",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "triangleSpin",
+    "name": "回転三角",
+    "tags": [
+     "graphic",
+     "pop",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "lineBurst",
+    "name": "放射線",
+    "tags": [
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "plusGrid",
+    "name": "プラス格子",
+    "tags": [
+     "graphic",
+     "editorial",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "guides",
+    "name": "ガイド線",
+    "tags": [
+     "editorial",
+     "graphic",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "waveLine",
+    "name": "波線",
+    "tags": [
+     "calm",
+     "emotional",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "spiralLine",
+    "name": "渦巻き",
+    "tags": [
+     "graphic",
+     "pop",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "halftonePatch",
+    "name": "網点",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "checkerStrip",
+    "name": "市松の帯",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "beatRing",
+    "name": "拍の輪",
+    "tags": [
+     "pop",
+     "emotional",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "orbitDots",
+    "name": "周回する点",
+    "tags": [
+     "calm",
+     "emotional",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "constellation",
+    "name": "星座",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "confetti",
+    "name": "紙吹雪",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "petals",
+    "name": "花びら",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "rainStreaks",
+    "name": "雨の筋",
+    "tags": [
+     "emotional",
+     "calm",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "snow",
+    "name": "雪",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "lightLeak",
+    "name": "光漏れ",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "bokeh",
+    "name": "ボケ玉",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "speedCorner",
+    "name": "集中線",
+    "tags": [
+     "pop",
+     "emotional",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "risingParticles",
+    "name": "立ち上る粒",
+    "tags": [
+     "emotional",
+     "calm",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "twinkle",
+    "name": "きらめき",
+    "tags": [
+     "pop",
+     "emotional",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "brushStroke",
+    "name": "筆の払い",
+    "tags": [
+     "emotional",
+     "editorial",
+     "pop"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "tapePieces",
+    "name": "マスキングテープ",
+    "tags": [
+     "pop",
+     "emotional",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "scribbleCircle",
+    "name": "手描きの囲み",
+    "tags": [
+     "pop",
+     "emotional",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "scribbleUnder",
+    "name": "手描き下線",
+    "tags": [
+     "pop",
+     "emotional",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "crossOut",
+    "name": "推敲の走り書き",
+    "tags": [
+     "editorial",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "highlightMark",
+    "name": "蛍光マーカー",
+    "tags": [
+     "pop",
+     "editorial",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "heartsStars",
+    "name": "ハートと星",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "watermarkKanji",
+    "name": "透かし大漢字",
+    "tags": [
+     "editorial",
+     "emotional",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "verticalStrip",
+    "name": "縦書き帯",
+    "tags": [
+     "editorial",
+     "calm",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "romajiLine",
+    "name": "ローマ字",
+    "tags": [
+     "editorial",
+     "calm",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "bracketsJP",
+    "name": "隅付き括弧",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "seal",
+    "name": "落款",
+    "tags": [
+     "editorial",
+     "emotional",
+     "calm"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "kamon",
+    "name": "家紋",
+    "tags": [
+     "editorial",
+     "calm",
+     "emotional"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "seigaiha",
+    "name": "青海波",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "asanoha",
+    "name": "麻の葉",
+    "tags": [
+     "calm",
+     "editorial",
+     "emotional"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "hanabi",
+    "name": "花火",
+    "tags": [
+     "emotional",
+     "pop",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "chochin",
+    "name": "提灯",
+    "tags": [
+     "emotional",
+     "pop",
+     "calm"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "shimenawa",
+    "name": "注連縄",
+    "tags": [
+     "editorial",
+     "emotional",
+     "calm"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "sensu",
+    "name": "扇",
+    "tags": [
+     "emotional",
+     "editorial",
+     "calm"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "tsukiKumo",
+    "name": "月に雲",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "momiji",
+    "name": "紅葉",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "namiGashira",
+    "name": "波頭",
+    "tags": [
+     "emotional",
+     "editorial",
+     "graphic"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "kasumi",
+    "name": "霞",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "hexGrid",
+    "name": "六角格子",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "spectrumRing",
+    "name": "円形スペクトラム",
+    "tags": [
+     "glitch",
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "dataColumns",
+    "name": "データ列",
+    "tags": [
+     "glitch",
+     "editorial",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "spinner",
+    "name": "読み込み",
+    "tags": [
+     "glitch",
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "headingTape",
+    "name": "方位テープ",
+    "tags": [
+     "glitch",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "glyphLock",
+    "name": "文字ロック",
+    "tags": [
+     "glitch",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "atomOrbit",
+    "name": "原子軌道",
+    "tags": [
+     "graphic",
+     "glitch",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "sonarArcs",
+    "name": "音波",
+    "tags": [
+     "pop",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "circuit",
+    "name": "回路",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "swatches",
+    "name": "色見本",
+    "tags": [
+     "editorial",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "ruledLines",
+    "name": "罫線ノート",
+    "tags": [
+     "editorial",
+     "calm",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "registration",
+    "name": "見当合わせ",
+    "tags": [
+     "editorial",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "punchHoles",
+    "name": "パンチ穴",
+    "tags": [
+     "editorial",
+     "calm",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "staple",
+    "name": "ホチキス",
+    "tags": [
+     "editorial",
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "paperClip",
+    "name": "クリップ",
+    "tags": [
+     "editorial",
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "indexTabs",
+    "name": "見出しタブ",
+    "tags": [
+     "editorial",
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "vines",
+    "name": "蔓",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "cloudPuffs",
+    "name": "雲",
+    "tags": [
+     "calm",
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "starField",
+    "name": "星空",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "moonPhases",
+    "name": "月齢",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "sunRays",
+    "name": "陽射し",
+    "tags": [
+     "emotional",
+     "pop",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "rainRipples",
+    "name": "雨の波紋",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "bubbles",
+    "name": "シャボン玉",
+    "tags": [
+     "pop",
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "smoke",
+    "name": "煙",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "dandelion",
+    "name": "綿毛",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "fireflies",
+    "name": "蛍",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "memphis",
+    "name": "メンフィス",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "zigzagRibbon",
+    "name": "ジグザグリボン",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "polkaPatch",
+    "name": "水玉",
+    "tags": [
+     "pop",
+     "graphic",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "stripeCircle",
+    "name": "縞の円",
+    "tags": [
+     "graphic",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "decoCorners",
+    "name": "装飾コーナー",
+    "tags": [
+     "editorial",
+     "graphic",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "halfCircles",
+    "name": "半円の積層",
+    "tags": [
+     "graphic",
+     "pop",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "loopArrows",
+    "name": "循環矢印",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "starburst",
+    "name": "スターバースト",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "tally",
+    "name": "正の字",
+    "tags": [
+     "editorial",
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "cursorClick",
+    "name": "カーソル",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "windowChrome",
+    "name": "ウィンドウ",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "progressBar",
+    "name": "読み込みバー",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "toggleSwitch",
+    "name": "トグル",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "notifBell",
+    "name": "通知",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "likeCounter",
+    "name": "いいね",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "mediaControls",
+    "name": "再生ボタン",
+    "tags": [
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "volumeBars",
+    "name": "音量",
+    "tags": [
+     "pop",
+     "glitch",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "musicNotes",
+    "name": "音符",
+    "tags": [
+     "pop",
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "hrScratches",
+    "name": "引っ掻き傷",
+    "tags": [
+     "horror",
+     "glitch"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrSigil",
+    "name": "魔法陣",
+    "tags": [
+     "horror",
+     "graphic"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrWatchEye",
+    "name": "見ている目",
+    "tags": [
+     "horror",
+     "graphic"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrStaticPatch",
+    "name": "砂嵐の欠片",
+    "tags": [
+     "horror",
+     "glitch"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrDustBeam",
+    "name": "光の筋と埃",
+    "tags": [
+     "horror",
+     "calm",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrDrips",
+    "name": "垂れる墨",
+    "tags": [
+     "horror",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrCracks",
+    "name": "ひび割れ",
+    "tags": [
+     "horror",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "knSpeedTrail",
+    "name": "追従スピード線",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knWordTicks",
+    "name": "語カウンター",
+    "tags": [
+     "graphic",
+     "editorial",
+     "pop"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "tyColophon",
+    "name": "奥付",
+    "tags": [
+     "editorial",
+     "calm",
+     "graphic"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyRunningHead",
+    "name": "柱とノンブル",
+    "tags": [
+     "editorial",
+     "calm"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyGlyphBody",
+    "name": "字割り線",
+    "tags": [
+     "editorial",
+     "graphic",
+     "calm"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyTextRule",
+    "name": "文字罫",
+    "tags": [
+     "editorial",
+     "graphic",
+     "calm"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyTypeScale",
+    "name": "級数見本",
+    "tags": [
+     "editorial",
+     "graphic"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyBigPunct",
+    "name": "大きな約物",
+    "tags": [
+     "editorial",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "typo"
+   }
+  ],
+  "treat": [
+   {
+    "key": "none",
+    "name": "なし",
+    "tags": [],
+    "needs": null
+   },
+   {
+    "key": "hrInkBleed",
+    "name": "滲み垂れ",
+    "tags": [
+     "horror",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrEroded",
+    "name": "風化",
+    "tags": [
+     "horror",
+     "editorial",
+     "graphic"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrRedact",
+    "name": "黒塗り",
+    "tags": [
+     "horror",
+     "editorial",
+     "graphic"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrDoubleExp",
+    "name": "二重露光",
+    "tags": [
+     "horror",
+     "emotional",
+     "glitch"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "knWordScale",
+    "name": "大小語",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knWordPlate",
+    "name": "語ごと反転",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "outline",
+    "name": "袋文字",
+    "tags": [
+     "graphic",
+     "pop",
+     "glitch",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "outlineFill",
+    "name": "縁取り",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "doubleOutline",
+    "name": "二重縁",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "extrude",
+    "name": "立体",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "longShadow",
+    "name": "長い影",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "hardShadow",
+    "name": "ずらし影",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "softShadow",
+    "name": "ぼかし影",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "glow",
+    "name": "発光",
+    "tags": [
+     "emotional",
+     "calm",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "marker",
+    "name": "マーカー",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "underline",
+    "name": "下線",
+    "tags": [
+     "editorial",
+     "calm",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "strike",
+    "name": "取り消し線",
+    "tags": [
+     "glitch",
+     "editorial",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "boxed",
+    "name": "箱組",
+    "tags": [
+     "graphic",
+     "editorial",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "gradientV",
+    "name": "縦グラデ",
+    "tags": [
+     "emotional",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "splitColor",
+    "name": "上下二色",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "halftone",
+    "name": "網点",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "stripes",
+    "name": "ストライプ",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "hatch",
+    "name": "斜線",
+    "tags": [
+     "graphic",
+     "editorial",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "dotted",
+    "name": "点線輪郭",
+    "tags": [
+     "calm",
+     "editorial",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "alternate",
+    "name": "交互色",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "italic",
+    "name": "斜体",
+    "tags": [
+     "editorial",
+     "pop",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "wide",
+    "name": "平体",
+    "tags": [
+     "graphic",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "tall",
+    "name": "長体",
+    "tags": [
+     "editorial",
+     "calm",
+     "graphic",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "echoOutline",
+    "name": "輪郭の残響",
+    "tags": [
+     "glitch",
+     "emotional",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "emphasisDots",
+    "name": "傍点",
+    "tags": [
+     "editorial",
+     "emotional",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "neonOutline",
+    "name": "ネオン管",
+    "tags": [
+     "glitch",
+     "emotional",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "chrome",
+    "name": "クローム",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "rainbow",
+    "name": "虹色",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "glitchSplit",
+    "name": "色版ズレ",
+    "tags": [
+     "glitch",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "shadowStack",
+    "name": "多重影",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "stencilGap",
+    "name": "ステンシル字",
+    "tags": [
+     "graphic",
+     "editorial",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "waterline",
+    "name": "水位",
+    "tags": [
+     "emotional",
+     "pop",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "karaoke",
+    "name": "カラオケ",
+    "tags": [
+     "emotional",
+     "pop",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "sizeWave",
+    "name": "大小リズム",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "rotateAlt",
+    "name": "揺れ字",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "baselineShift",
+    "name": "段違い",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "fauxBold",
+    "name": "極太",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "circled",
+    "name": "丸囲み",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "bracketsQuote",
+    "name": "かぎ括弧",
+    "tags": [
+     "editorial",
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "reflection",
+    "name": "映り込み",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "inline",
+    "name": "インライン",
+    "tags": [
+     "editorial",
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "sticker",
+    "name": "シール縁",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "gradientSweep",
+    "name": "光沢スイープ",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "kerningWide",
+    "name": "字間広め",
+    "tags": [
+     "editorial",
+     "calm",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "monoGrid",
+    "name": "原稿用紙風",
+    "tags": [
+     "editorial",
+     "calm",
+     "emotional"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "outlineOffset",
+    "name": "版ズレ袋文字",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "toneShadow",
+    "name": "トーン影",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "fadeChars",
+    "name": "余韻",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "cutShift",
+    "name": "断ち切り",
+    "tags": [
+     "graphic",
+     "glitch",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "focusPull",
+    "name": "ぼかし送り",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "spotChar",
+    "name": "一字マーク",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "ransom",
+    "name": "切り貼り文字",
+    "tags": [
+     "pop",
+     "glitch",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "tyHollowKey",
+    "name": "一字抜き",
+    "tags": [
+     "graphic",
+     "editorial",
+     "pop"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyHeadRules",
+    "name": "天地罫",
+    "tags": [
+     "editorial",
+     "graphic",
+     "calm"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyHeadBig",
+    "name": "頭字強調",
+    "tags": [
+     "editorial",
+     "pop",
+     "emotional"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyIndexSup",
+    "name": "字番号",
+    "tags": [
+     "editorial",
+     "graphic"
+    ],
+    "needs": "typo"
+   }
+  ],
+  "bg": [
+   {
+    "key": "none",
+    "name": "無地",
+    "tags": [],
+    "needs": null
+   },
+   {
+    "key": "auroraRibbons",
+    "name": "オーロラ",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "meshBlobs",
+    "name": "メッシュグラデ",
+    "tags": [
+     "calm",
+     "emotional",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "duotoneSweep",
+    "name": "二色スイープ",
+    "tags": [
+     "calm",
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "horizonGlow",
+    "name": "惑星の縁",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "seigaiha",
+    "name": "青海波",
+    "tags": [
+     "calm",
+     "editorial",
+     "graphic"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "asanoha",
+    "name": "麻の葉",
+    "tags": [
+     "calm",
+     "editorial",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "wa"
+   },
+   {
+    "key": "houndstooth",
+    "name": "千鳥格子",
+    "tags": [
+     "graphic",
+     "editorial",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "herringbone",
+    "name": "ヘリンボーン",
+    "tags": [
+     "editorial",
+     "calm",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "argyle",
+    "name": "アーガイル",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "tartan",
+    "name": "タータン",
+    "tags": [
+     "pop",
+     "calm",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "chevron",
+    "name": "山形",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "isoCubes",
+    "name": "立方体",
+    "tags": [
+     "graphic",
+     "pop",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "hexGrid",
+    "name": "六角格子",
+    "tags": [
+     "graphic",
+     "glitch",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "triTess",
+    "name": "三角モザイク",
+    "tags": [
+     "graphic",
+     "calm",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "moire",
+    "name": "モアレ",
+    "tags": [
+     "glitch",
+     "graphic",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "squareTunnel",
+    "name": "四角トンネル",
+    "tags": [
+     "glitch",
+     "graphic",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "spiralArms",
+    "name": "渦巻き",
+    "tags": [
+     "glitch",
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "topoLines",
+    "name": "等高線",
+    "tags": [
+     "calm",
+     "editorial",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "ridgePlot",
+    "name": "稜線グラフ",
+    "tags": [
+     "editorial",
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "starfield",
+    "name": "星空",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "nightMoon",
+    "name": "月夜",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "skyline",
+    "name": "街並み",
+    "tags": [
+     "emotional",
+     "editorial",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "sunsetSun",
+    "name": "夕日",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "oceanWaves",
+    "name": "海の波",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "rainWindow",
+    "name": "雨の窓",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "snowLayers",
+    "name": "雪",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "fireworks",
+    "name": "花火",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "cloudLayers",
+    "name": "雲",
+    "tags": [
+     "calm",
+     "emotional",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "mountains",
+    "name": "山並み",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "filmStrip",
+    "name": "フィルム",
+    "tags": [
+     "editorial",
+     "emotional",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "vhsBand",
+    "name": "VHSノイズ",
+    "tags": [
+     "glitch",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "tornPaper",
+    "name": "破れ紙",
+    "tags": [
+     "editorial",
+     "emotional",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "godRays",
+    "name": "光芒",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "vignettePulse",
+    "name": "色の周辺光",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "kaleidoscope",
+    "name": "万華鏡",
+    "tags": [
+     "pop",
+     "glitch",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "marble",
+    "name": "大理石",
+    "tags": [
+     "calm",
+     "editorial",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "paperCut",
+    "name": "切り絵",
+    "tags": [
+     "pop",
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "hrFailingLamp",
+    "name": "切れかけの灯",
+    "tags": [
+     "horror",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrCorridor",
+    "name": "暗い廊下",
+    "tags": [
+     "horror",
+     "graphic"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrMold",
+    "name": "広がる染み",
+    "tags": [
+     "horror",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrDeadTrees",
+    "name": "枯れ木の森",
+    "tags": [
+     "horror",
+     "calm",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "sunburst",
+    "name": "放射",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "concentric",
+    "name": "同心円",
+    "tags": [
+     "calm",
+     "graphic",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "halftoneFade",
+    "name": "網点グラデ",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "bigStripes",
+    "name": "大きな斜線",
+    "tags": [
+     "graphic",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "splitV",
+    "name": "左右二色",
+    "tags": [
+     "graphic",
+     "editorial",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "splitH",
+    "name": "上下二色",
+    "tags": [
+     "graphic",
+     "editorial",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "splitDiag",
+    "name": "斜め二色",
+    "tags": [
+     "graphic",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "gradientSweep",
+    "name": "グラデ",
+    "tags": [
+     "calm",
+     "emotional",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "spotlight",
+    "name": "スポットライト",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "tvBars",
+    "name": "テレビの帯",
+    "tags": [
+     "glitch",
+     "graphic",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "checker",
+    "name": "市松",
+    "tags": [
+     "graphic",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "bigChar",
+    "name": "巨大文字",
+    "tags": [
+     "editorial",
+     "emotional",
+     "graphic",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "speedLines",
+    "name": "集中線",
+    "tags": [
+     "pop",
+     "emotional",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "scanBars",
+    "name": "走査線の帯",
+    "tags": [
+     "calm",
+     "glitch",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "dotGrid",
+    "name": "ドット格子",
+    "tags": [
+     "calm",
+     "editorial",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "retroGrid",
+    "name": "レトロ格子",
+    "tags": [
+     "pop",
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "bokehBg",
+    "name": "ボケ玉",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "particlesBg",
+    "name": "舞い上がる粒",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "ripples",
+    "name": "波紋",
+    "tags": [
+     "calm",
+     "emotional",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "polka",
+    "name": "水玉",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "eqBars",
+    "name": "背景イコライザー",
+    "tags": [
+     "pop",
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "borderFrame",
+    "name": "太枠",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "letterbox",
+    "name": "シネスコ帯",
+    "tags": [
+     "emotional",
+     "editorial",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "noiseField",
+    "name": "ノイズの揺らぎ",
+    "tags": [
+     "glitch",
+     "emotional"
+    ],
+    "needs": null
+   }
+  ],
+  "cam": [
+   {
+    "key": "push",
+    "name": "ゆっくり寄る",
+    "tags": [
+     "calm",
+     "editorial",
+     "emotional",
+     "graphic",
+     "pop",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "orbitDrift",
+    "name": "周回",
+    "tags": [
+     "calm",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "barrelRoll",
+    "name": "バレルロール",
+    "tags": [
+     "pop",
+     "glitch",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "pendulumSway",
+    "name": "振り子",
+    "tags": [
+     "emotional",
+     "pop",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "focusIn",
+    "name": "ピント合わせ",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "rackFocus",
+    "name": "ピンぼけ",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "earthquake",
+    "name": "地震",
+    "tags": [
+     "glitch",
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "floatNoise",
+    "name": "浮遊",
+    "tags": [
+     "calm",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "vertigo",
+    "name": "めまい",
+    "tags": [
+     "emotional",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "tiltDown",
+    "name": "ティルトダウン",
+    "tags": [
+     "calm",
+     "editorial",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "spiralIn",
+    "name": "渦ズーム",
+    "tags": [
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "snapPan",
+    "name": "スナップパン",
+    "tags": [
+     "pop",
+     "glitch",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "jelly",
+    "name": "ぷるん",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "hrNervous",
+    "name": "怯えた手持ち",
+    "tags": [
+     "horror",
+     "glitch",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrDutchSnap",
+    "name": "不意の傾き",
+    "tags": [
+     "horror",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "knReadPan",
+    "name": "読み追い",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knTiltKick",
+    "name": "語で傾く",
+    "tags": [
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knCardFlip",
+    "name": "カード返し",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knShearKick",
+    "name": "シアーキック",
+    "tags": [
+     "pop",
+     "glitch",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knJumpCut",
+    "name": "ジャンプカット",
+    "tags": [
+     "pop",
+     "glitch",
+     "editorial"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knRushIn",
+    "name": "奥から突進",
+    "tags": [
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "pullOut",
+    "name": "引き",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "panL",
+    "name": "左パン",
+    "tags": [
+     "calm",
+     "editorial",
+     "emotional",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "panR",
+    "name": "右パン",
+    "tags": [
+     "calm",
+     "editorial",
+     "emotional",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "tiltUp",
+    "name": "ティルト",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "dutch",
+    "name": "ダッチ",
+    "tags": [
+     "emotional",
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "handheld",
+    "name": "手持ち",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "beatPunch",
+    "name": "拍でズーム",
+    "tags": [
+     "pop",
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "whipIn",
+    "name": "ホイップイン",
+    "tags": [
+     "pop",
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "crashZoom",
+    "name": "クラッシュズーム",
+    "tags": [
+     "pop",
+     "glitch",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "bounce",
+    "name": "バウンス",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "roll",
+    "name": "ロール",
+    "tags": [
+     "emotional",
+     "calm",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "driftDiag",
+    "name": "斜めドリフト",
+    "tags": [
+     "calm",
+     "emotional",
+     "editorial",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "shakeHard",
+    "name": "強い揺れ",
+    "tags": [
+     "glitch",
+     "pop",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "dollyIn",
+    "name": "ドリー",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "stepZoom",
+    "name": "段階ズーム",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": null
+   }
+  ],
+  "fx": [
+   {
+    "key": "chroma",
+    "name": "色ズレの跳ね",
+    "tags": [
+     "glitch",
+     "emotional",
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "shake",
+    "name": "揺れ",
+    "tags": [
+     "pop",
+     "glitch",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "slice",
+    "name": "スライスグリッチ",
+    "tags": [
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "block",
+    "name": "ブロックグリッチ",
+    "tags": [
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "invert",
+    "name": "反転",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "flash",
+    "name": "フラッシュ",
+    "tags": [
+     "pop",
+     "emotional",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "zoom",
+    "name": "ズームブラー",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "mosaic",
+    "name": "モザイク",
+    "tags": [
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "radialChroma",
+    "name": "放射色収差",
+    "tags": [
+     "glitch",
+     "emotional",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "bloomFlash",
+    "name": "ブルーム",
+    "tags": [
+     "pop",
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "bulge",
+    "name": "魚眼",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "pixelSort",
+    "name": "ピクセルソート",
+    "tags": [
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "interlace",
+    "name": "インターレース",
+    "tags": [
+     "glitch",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "macroBlock",
+    "name": "ブロックノイズ",
+    "tags": [
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "halftone",
+    "name": "網点",
+    "tags": [
+     "pop",
+     "graphic",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "duotone",
+    "name": "ダブルトーン",
+    "tags": [
+     "pop",
+     "emotional",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "ditherBit",
+    "name": "1bitディザ",
+    "tags": [
+     "glitch",
+     "graphic",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "rotateSnap",
+    "name": "傾きスナップ",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "echoFrames",
+    "name": "残像エコー",
+    "tags": [
+     "emotional",
+     "pop",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "kaleido",
+    "name": "万華鏡",
+    "tags": [
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "bandInvert",
+    "name": "帯反転",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "lightRays",
+    "name": "光芒",
+    "tags": [
+     "emotional",
+     "pop",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "anamorphic",
+    "name": "アナモフレア",
+    "tags": [
+     "emotional",
+     "pop",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "heartbeat",
+    "name": "鼓動",
+    "tags": [
+     "emotional",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "tvStatic",
+    "name": "砂嵐",
+    "tags": [
+     "glitch",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "dustScratches",
+    "name": "フィルム傷",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "filmAdvance",
+    "name": "フィルム送り",
+    "tags": [
+     "emotional",
+     "editorial",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "perspectiveTilt",
+    "name": "パース揺れ",
+    "tags": [
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "ripple",
+    "name": "波紋",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "focusLines",
+    "name": "集中線",
+    "tags": [
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "speedLines",
+    "name": "流線",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "starGlint",
+    "name": "キラッ",
+    "tags": [
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "colorBars",
+    "name": "カラーバー",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "zoomStutter",
+    "name": "ズーム連打",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "negativeRing",
+    "name": "反転リング",
+    "tags": [
+     "graphic",
+     "pop",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "edgeDetect",
+    "name": "輪郭抽出",
+    "tags": [
+     "graphic",
+     "glitch",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "shatter",
+    "name": "ガラス割れ",
+    "tags": [
+     "glitch",
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "defocus",
+    "name": "ピンぼけ",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "snapshot",
+    "name": "シャッター",
+    "tags": [
+     "pop",
+     "emotional",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "squash",
+    "name": "伸縮",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "scanBar",
+    "name": "スキャン",
+    "tags": [
+     "graphic",
+     "editorial",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "loopScroll",
+    "name": "横ループ",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "hrSubliminal",
+    "name": "サブリミナル",
+    "tags": [
+     "horror",
+     "glitch"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrSignalLoss",
+    "name": "映像の途切れ",
+    "tags": [
+     "horror",
+     "glitch",
+     "editorial"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrPassingShadow",
+    "name": "横切る影",
+    "tags": [
+     "horror",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "panelWipe",
+    "name": "パネルワイプ",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "irisTrans",
+    "name": "アイリス",
+    "tags": [
+     "pop",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "doors",
+    "name": "扉",
+    "tags": [
+     "graphic",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "blindsTrans",
+    "name": "ブラインド",
+    "tags": [
+     "graphic",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "rgbSplit",
+    "name": "RGB分離",
+    "tags": [
+     "glitch",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "smear",
+    "name": "横スミア",
+    "tags": [
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "vhsRoll",
+    "name": "VHSロール",
+    "tags": [
+     "glitch",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "trackingNoise",
+    "name": "トラッキングノイズ",
+    "tags": [
+     "glitch",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "mirrorFlash",
+    "name": "ミラー",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "strobe",
+    "name": "ストロボ",
+    "tags": [
+     "glitch",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "posterize",
+    "name": "ポスタリゼ",
+    "tags": [
+     "glitch",
+     "pop",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "hueShift",
+    "name": "色相シフト",
+    "tags": [
+     "glitch",
+     "pop",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "tileShift",
+    "name": "タイルずらし",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": null
+   },
+   {
+    "key": "filmBurn",
+    "name": "フィルム焼け",
+    "tags": [
+     "emotional",
+     "calm",
+     "editorial"
+    ],
+    "needs": null
+   },
+   {
+    "key": "whipBlur",
+    "name": "ホイップブラー",
+    "tags": [
+     "pop",
+     "graphic",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "blackFrame",
+    "name": "黒コマ",
+    "tags": [
+     "editorial",
+     "emotional",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "whiteFrame",
+    "name": "白コマ",
+    "tags": [
+     "emotional",
+     "pop"
+    ],
+    "needs": null
+   },
+   {
+    "key": "gridRepeat",
+    "name": "画面分割",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "waveWarp",
+    "name": "波ゆがみ",
+    "tags": [
+     "emotional",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "pixelDrift",
+    "name": "ピクセルずれ",
+    "tags": [
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "zoomPunch",
+    "name": "ズームパンチ",
+    "tags": [
+     "pop",
+     "graphic",
+     "glitch"
+    ],
+    "needs": null
+   },
+   {
+    "key": "lightSweep",
+    "name": "光の筋",
+    "tags": [
+     "pop",
+     "emotional",
+     "calm"
+    ],
+    "needs": null
+   },
+   {
+    "key": "crtOff",
+    "name": "ブラウン管オフ",
+    "tags": [
+     "glitch",
+     "emotional"
+    ],
+    "needs": null
+   },
+   {
+    "key": "splitSlide",
+    "name": "上下スライド",
+    "tags": [
+     "graphic",
+     "pop",
+     "glitch"
+    ],
+    "needs": null
+   }
+  ],
+  "trans": [
+   {
+    "key": "hrStaticCut",
+    "name": "砂嵐カット",
+    "tags": [
+     "horror",
+     "glitch"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "hrBlink",
+    "name": "まばたき",
+    "tags": [
+     "horror",
+     "emotional"
+    ],
+    "needs": "horror"
+   },
+   {
+    "key": "knCornerSwing",
+    "name": "コーナースイング",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knStutterCut",
+    "name": "刻みカット",
+    "tags": [
+     "pop",
+     "glitch",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "knStripSlam",
+    "name": "短冊スラム",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "kinetic"
+   },
+   {
+    "key": "wipe",
+    "name": "エッジワイプ",
+    "tags": [
+     "graphic",
+     "editorial",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "diagonalWipe",
+    "name": "斜め帯ワイプ",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "clockWipe",
+    "name": "クロックワイプ",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "irisOpen",
+    "name": "アイリスイン",
+    "tags": [
+     "emotional",
+     "pop",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "pushSlide",
+    "name": "プッシュ",
+    "tags": [
+     "graphic",
+     "pop",
+     "editorial"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "cover",
+    "name": "カバー",
+    "tags": [
+     "editorial",
+     "graphic",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "uncover",
+    "name": "アンカバー",
+    "tags": [
+     "editorial",
+     "calm",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "zoomThrough",
+    "name": "ズームスルー",
+    "tags": [
+     "pop",
+     "emotional",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "doorsOpen",
+    "name": "観音開き",
+    "tags": [
+     "graphic",
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "blinds",
+    "name": "ブラインド転換",
+    "tags": [
+     "graphic",
+     "editorial",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "checker",
+    "name": "市松転換",
+    "tags": [
+     "pop",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "blockDissolve",
+    "name": "ブロック崩し",
+    "tags": [
+     "glitch",
+     "graphic"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "whipPan",
+    "name": "ホイップパン",
+    "tags": [
+     "pop",
+     "emotional",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "spinOut",
+    "name": "回転アウト",
+    "tags": [
+     "pop",
+     "glitch"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "inkBlob",
+    "name": "インク",
+    "tags": [
+     "emotional",
+     "calm",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "shatterTiles",
+    "name": "タイル崩落",
+    "tags": [
+     "glitch",
+     "pop",
+     "emotional"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "sliceShift",
+    "name": "短冊ずらし",
+    "tags": [
+     "glitch",
+     "graphic",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "cubeTurn",
+    "name": "キューブ",
+    "tags": [
+     "graphic",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "flashCross",
+    "name": "フラッシュ転換",
+    "tags": [
+     "emotional",
+     "pop",
+     "calm"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "pixelate",
+    "name": "モザイク転換",
+    "tags": [
+     "glitch",
+     "pop"
+    ],
+    "needs": "extra"
+   },
+   {
+    "key": "tyRuleWipe",
+    "name": "罫線ワイプ",
+    "tags": [
+     "editorial",
+     "graphic",
+     "calm"
+    ],
+    "needs": "typo"
+   },
+   {
+    "key": "tyGridCells",
+    "name": "升目送り",
+    "tags": [
+     "editorial",
+     "graphic"
+    ],
+    "needs": "typo"
+   }
+  ]
+ },
+ "styles": [
+  {
+   "key": "noir",
+   "name": "ノワール・クロマ",
+   "desc": "黒地・白文字・シアン/琥珀の色ズレ",
+   "needs": null
+  },
+  {
+   "key": "crimson",
+   "name": "クリムゾン・シグナル",
+   "desc": "深紅地・白と黒の二段組み・データ破損",
+   "needs": null
+  },
+  {
+   "key": "caution",
+   "name": "コーション",
+   "desc": "黄色地・赤と青のアクセント・計器UI",
+   "needs": null
+  },
+  {
+   "key": "magenta",
+   "name": "ポップ・マゼンタ",
+   "desc": "ショッキングピンク×白・太丸ゴシック・引き出し線",
+   "needs": null
+  },
+  {
+   "key": "paper",
+   "name": "ペーパー・インク",
+   "desc": "紙の質感・藍とマゼンタ・明朝の残像",
+   "needs": null
+  },
+  {
+   "key": "hud",
+   "name": "ダークHUD",
+   "desc": "炭色地・細線フレーム・橙の差し色・日食",
+   "needs": null
+  },
+  {
+   "key": "mint",
+   "name": "ミント・ターミナル",
+   "desc": "黒×青緑×ライム・ラベル貼り・スリットスキャン",
+   "needs": null
+  },
+  {
+   "key": "specimen",
+   "name": "スペシメン",
+   "desc": "墨色地・明朝・辞書の注釈と引き出し線",
+   "needs": null
+  },
+  {
+   "key": "transit",
+   "name": "トランジット",
+   "desc": "オリーブ×黄色・矢印と標識・網点",
+   "needs": null
+  },
+  {
+   "key": "blueprint",
+   "name": "ブループリント",
+   "desc": "鮮青×白×黒・図形コラージュ・斜め帯",
+   "needs": null
+  },
+  {
+   "key": "rouge",
+   "name": "ルージュ・グラデ",
+   "desc": "明るいグレー地・赤のグラデーション・カプセル",
+   "needs": null
+  },
+  {
+   "key": "mono",
+   "name": "モノ・RGB",
+   "desc": "灰色の空間・白い明朝・強いRGB分離・座標の円",
+   "needs": null
+  },
+  {
+   "key": "hrRuin",
+   "name": "廃墟",
+   "desc": "褪せた緑灰色・錆の赤・明朝の残響",
+   "needs": "horror"
+  },
+  {
+   "key": "hrNightRec",
+   "name": "深夜の録画",
+   "desc": "真っ黒な画面・監視映像の白と赤・砂嵐",
+   "needs": "horror"
+  },
+  {
+   "key": "hrCurse",
+   "name": "呪いの手紙",
+   "desc": "黄ばんだ便箋・褪せた墨・暗い赤の書き込み",
+   "needs": "horror"
+  },
+  {
+   "key": "sakura",
+   "name": "サクラ",
+   "desc": "淡い桜色・深い梅紫・夜桜・丸文字と明朝",
+   "needs": "wa"
+  },
+  {
+   "key": "ocean",
+   "name": "深海",
+   "desc": "濃紺の深海・シアンの発光・泡と細いゴシック",
+   "needs": "extra"
+  },
+  {
+   "key": "sunset",
+   "name": "夕焼けグラデ",
+   "desc": "橙から菫へのグラデーション・太い明朝・逆光",
+   "needs": "extra"
+  },
+  {
+   "key": "forest",
+   "name": "森の手帖",
+   "desc": "苔と生成り・樹皮の茶・鉛筆の手書き文字",
+   "needs": "extra"
+  },
+  {
+   "key": "vapor",
+   "name": "ヴェイパー",
+   "desc": "薄紫とパステルのピンク/水色・明朝・VHSのにじみ",
+   "needs": "extra"
+  },
+  {
+   "key": "newsprint",
+   "name": "新聞",
+   "desc": "灰色の更紙・墨と赤・見出し明朝・CMYの版ズレと網点",
+   "needs": "extra"
+  },
+  {
+   "key": "synth80",
+   "name": "シンセ80s",
+   "desc": "黒地にネオンのマゼンタ/シアン・立体文字・走査線",
+   "needs": "extra"
+  },
+  {
+   "key": "kraft",
+   "name": "クラフト紙",
+   "desc": "クラフト紙と生成り・スタンプの朱と藍・マステ",
+   "needs": "extra"
+  },
+  {
+   "key": "candy",
+   "name": "キャンディ",
+   "desc": "ミント/いちご/レモン/ぶどうのパステル・丸く弾む文字",
+   "needs": "extra"
+  },
+  {
+   "key": "acid",
+   "name": "アシッド",
+   "desc": "黒×酸性グリーン×マゼンタ・荒い書体と壊れた画面",
+   "needs": "extra"
+  },
+  {
+   "key": "sumi",
+   "name": "墨と朱",
+   "desc": "和紙の生成り・墨の筆文字・朱の落款",
+   "needs": "wa"
+  },
+  {
+   "key": "gold",
+   "name": "金夜",
+   "desc": "漆黒と金箔・象牙の明朝・きらめく光",
+   "needs": "extra"
+  }
+ ],
+ "moods": [
+  {
+   "key": "glitch",
+   "name": "グリッチ",
+   "fx": {
+    "motion": [
+     0.6,
+     0.9
+    ],
+    "glitch": [
+     0.75,
+     1
+    ],
+    "chroma": [
+     0.75,
+     1
+    ],
+    "decor": [
+     0.3,
+     0.6
+    ],
+    "density": [
+     0.6,
+     0.9
+    ],
+    "texture": [
+     0.5,
+     0.9
+    ],
+    "bgSwitch": [
+     0.3,
+     0.6
+    ]
+   },
+   "needs": null
+  },
+  {
+   "key": "calm",
+   "name": "しっとり",
+   "fx": {
+    "motion": [
+     0.3,
+     0.55
+    ],
+    "glitch": [
+     0.05,
+     0.25
+    ],
+    "chroma": [
+     0.2,
+     0.5
+    ],
+    "decor": [
+     0.2,
+     0.5
+    ],
+    "density": [
+     0.25,
+     0.45
+    ],
+    "texture": [
+     0.5,
+     0.85
+    ],
+    "bgSwitch": [
+     0.1,
+     0.3
+    ]
+   },
+   "needs": null
+  },
+  {
+   "key": "pop",
+   "name": "ポップ",
+   "fx": {
+    "motion": [
+     0.7,
+     1
+    ],
+    "glitch": [
+     0.1,
+     0.35
+    ],
+    "chroma": [
+     0.3,
+     0.6
+    ],
+    "decor": [
+     0.6,
+     1
+    ],
+    "density": [
+     0.5,
+     0.8
+    ],
+    "texture": [
+     0.2,
+     0.5
+    ],
+    "bgSwitch": [
+     0.4,
+     0.8
+    ]
+   },
+   "needs": null
+  },
+  {
+   "key": "graphic",
+   "name": "グラフィック",
+   "fx": {
+    "motion": [
+     0.5,
+     0.8
+    ],
+    "glitch": [
+     0.2,
+     0.5
+    ],
+    "chroma": [
+     0.4,
+     0.7
+    ],
+    "decor": [
+     0.7,
+     1
+    ],
+    "density": [
+     0.5,
+     0.8
+    ],
+    "texture": [
+     0.4,
+     0.7
+    ],
+    "bgSwitch": [
+     0.3,
+     0.7
+    ]
+   },
+   "needs": null
+  },
+  {
+   "key": "editorial",
+   "name": "エディトリアル",
+   "fx": {
+    "motion": [
+     0.4,
+     0.65
+    ],
+    "glitch": [
+     0.1,
+     0.3
+    ],
+    "chroma": [
+     0.2,
+     0.45
+    ],
+    "decor": [
+     0.4,
+     0.7
+    ],
+    "density": [
+     0.35,
+     0.6
+    ],
+    "texture": [
+     0.6,
+     0.9
+    ],
+    "bgSwitch": [
+     0.2,
+     0.4
+    ]
+   },
+   "needs": null
+  },
+  {
+   "key": "emotional",
+   "name": "エモーショナル",
+   "fx": {
+    "motion": [
+     0.55,
+     0.85
+    ],
+    "glitch": [
+     0.3,
+     0.6
+    ],
+    "chroma": [
+     0.5,
+     0.85
+    ],
+    "decor": [
+     0.3,
+     0.6
+    ],
+    "density": [
+     0.4,
+     0.7
+    ],
+    "texture": [
+     0.6,
+     1
+    ],
+    "bgSwitch": [
+     0.2,
+     0.5
+    ]
+   },
+   "needs": null
+  },
+  {
+   "key": "horror",
+   "name": "ホラー",
+   "fx": {
+    "motion": [
+     0.35,
+     0.65
+    ],
+    "glitch": [
+     0.3,
+     0.7
+    ],
+    "chroma": [
+     0.2,
+     0.5
+    ],
+    "decor": [
+     0.3,
+     0.6
+    ],
+    "density": [
+     0.3,
+     0.55
+    ],
+    "texture": [
+     0.7,
+     1
+    ],
+    "bgSwitch": [
+     0.1,
+     0.3
+    ]
+   },
+   "needs": "horror"
+  },
+  {
+   "key": "chaos",
+   "name": "全部入り",
+   "fx": {
+    "motion": [
+     0.5,
+     1
+    ],
+    "glitch": [
+     0.3,
+     1
+    ],
+    "chroma": [
+     0.4,
+     1
+    ],
+    "decor": [
+     0.4,
+     1
+    ],
+    "density": [
+     0.45,
+     0.9
+    ],
+    "texture": [
+     0.3,
+     1
+    ],
+    "bgSwitch": [
+     0.3,
+     0.9
+    ]
+   },
+   "needs": null
+  }
+ ],
+ "themes": [
+  {
+   "key": "lyricpv",
+   "name": "文字PV",
+   "moods": [
+    "editorial",
+    "graphic",
+    "emotional"
+   ]
+  },
+  {
+   "key": "kinetic",
+   "name": "キネティック",
+   "moods": [
+    "pop",
+    "graphic",
+    "glitch"
+   ]
+  },
+  {
+   "key": "wa",
+   "name": "和風",
+   "moods": [
+    "calm",
+    "emotional",
+    "editorial"
+   ]
+  },
+  {
+   "key": "horror",
+   "name": "ホラー",
+   "moods": [
+    "horror"
+   ]
+  },
+  {
+   "key": "pop",
+   "name": "ポップ",
+   "moods": [
+    "pop"
+   ]
+  },
+  {
+   "key": "ballad",
+   "name": "バラード",
+   "moods": [
+    "calm",
+    "emotional"
+   ]
+  }
+ ],
+ "fxDefaults": {
+  "motion": 0.7,
+  "glitch": 0.55,
+  "chroma": 0.7,
+  "decor": 0.5,
+  "density": 0.55,
+  "texture": 0.6,
+  "flash": true,
+  "onTwos": true,
+  "koma": 12,
+  "hud": "auto",
+  "bgSwitch": 0.35,
+  "hideNo": false,
+  "hideTime": false
+ }
+}

@@ -1,0 +1,3 @@
+{ "song_id": "fixture", "master_audio": { "file": "C:/nowhere/master.wav", "sha256": "ABC", "bpm": 120,
+  "distribution_export": { "file": "C:/nowhere/dist.wav", "sha256": "DEF" },
+  "ed_segment": { "start_sec": 30, "duration_sec": 10 } } }

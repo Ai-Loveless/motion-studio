@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schema/brand.schema.json",
+  "id": "ab-loveless",
+  "name": "ab-Loveless",
+  "status": "draft",
+  "source": "仮置き。ブランドの色・書体・動きは未決定（Style は Decision Lock 対象）。headphone-girl の場面色を暫定トークンとして流用",
+  "colors": {
+    "night": "#16213e",
+    "cream": "#eadcbe",
+    "violet": "#2a1b3d",
+    "moss": "#52715f",
+    "salmon": "#f08a6b",
+    "white": "#ffffff",
+    "black": "#000000"
+  },
+  "fonts": [
+    { "family": "Noto Sans JP", "weight": [100, 900], "file": "../_shared/fonts/NotoSansJP-VF.ttf", "sha256": "5113756f8a3b5d01b2211025e267c50121e3b36f465b7bbaf3cdaf4c3430bfd0", "note": "OFL。Windows 同梱版を複製" }
+  ],
+  "type": {
+    "display": { "family": "Noto Sans JP", "weight": 900, "size": 0.12, "lineHeight": 1.05, "tracking": -0.02, "color": "$white" },
+    "title": { "family": "Noto Sans JP", "weight": 700, "size": 0.07, "lineHeight": 1.25, "color": "$white" },
+    "lyric": { "family": "Noto Sans JP", "weight": 700, "size": 0.058, "lineHeight": 1.45, "tracking": 0.02, "color": "$white", "shadow": "0 0.04em 0.25em rgba(0,0,0,0.55)" },
+    "body": { "family": "Noto Sans JP", "weight": 400, "size": 0.034, "lineHeight": 1.6, "color": "$white" },
+    "label": { "family": "Noto Sans JP", "weight": 500, "size": 0.028, "lineHeight": 1.2, "tracking": 0.12, "color": "$cream" }
+  },
+  "motion": {
+    "fps": 30,
+    "easing": {
+      "standard": [0.2, 0, 0, 1],
+      "snap": [0.7, 0, 0.2, 1],
+      "exit": [0.4, 0, 1, 1],
+      "linear": [0, 0, 1, 1]
+    },
+    "duration": { "fast": 0.15, "base": 0.35, "slow": 0.8 },
+    "defaultEase": "standard",
+    "defaultIn": { "preset": "rise", "dur": 0.35, "ease": "standard" },
+    "defaultOut": { "preset": "fade", "dur": 0.2, "ease": "exit" }
+  },
+  "safeArea": 0.07,
+  "audio": { "targetLufs": -14, "maxTruePeak": -1 }
+}

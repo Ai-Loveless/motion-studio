@@ -1,0 +1,33 @@
+{
+  "name": "motion-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Spec-driven motion graphics pipeline (Remotion + Blender + ffmpeg) shared across projects",
+  "bin": {
+    "ms": "bin/ms.mjs"
+  },
+  "scripts": {
+    "ms": "tsx src/cli/ms.ts",
+    "studio": "remotion studio src/remotion/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.529",
+    "@remotion/cli": "^4.0.529",
+    "@remotion/renderer": "^4.0.529",
+    "playwright-core": "^1.63.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "remotion": "^4.0.529",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.3",
+    "@types/react": "^19.3.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.2"
+  }
+}

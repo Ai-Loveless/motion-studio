@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/scene-spec.schema.json",
+  "version": 1,
+  "id": "blender-plate",
+  "brand": "ab-loveless",
+  "timing": { "duration": 3 },
+  "outputs": ["16x9", "9x16"],
+  "variants": [
+    { "id": "salmon", "vars": { "c": "#f08a6b" } },
+    { "id": "moss", "vars": { "c": "#52715f" } }
+  ],
+  "layers": [
+    { "id": "bg", "type": "solid", "color": "$night" },
+    { "id": "orb", "type": "plate", "blend": "blender/demo.blend", "script": "blender/demo_setup.py", "params": { "color": "${c}", "spin": 0.5 }, "box": { "x": 0, "y": 0, "w": 1, "h": 0.8 }, "fit": "contain" },
+    { "id": "title", "type": "text", "text": "PLATE TEST", "style": "title", "box": { "x": 0, "y": 0.72, "w": 1, "h": 0.28 }, "valign": "top", "start": 0.3, "end": 2.8 }
+  ]
+}

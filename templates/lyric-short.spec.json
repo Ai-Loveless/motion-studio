@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "id": "lyric-short",
+  "brand": "ab-loveless",
+  "song": { "manifest": "C:/Users/babys/Documents/ab-loveless/songs/<song-id>/song_manifest.json", "track": "master_audio", "segment": "ed_segment" },
+  "timing": { "duration": { "bar": 8 } },
+  "outputs": ["9x16", "16x9"],
+  "layers": [
+    { "id": "bg", "type": "solid", "color": "$night" },
+    { "id": "lyrics", "type": "lyrics", "lines": [
+      { "t": { "bar": 0 }, "text": "1行目" },
+      { "t": { "bar": 2 }, "text": "2行目" },
+      { "t": { "bar": 4 }, "text": "3行目" },
+      { "t": { "bar": 6 }, "text": "4行目" }
+    ] }
+  ]
+}

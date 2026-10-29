@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "title-card",
+  "brand": "ab-loveless",
+  "timing": { "duration": 5 },
+  "outputs": ["16x9"],
+  "layers": [
+    { "id": "bg", "type": "solid", "color": "$night" },
+    { "id": "title", "type": "text", "text": "TITLE", "style": "display", "start": 0.3, "end": 4.6 },
+    { "id": "sub", "type": "text", "text": "subtitle", "style": "label", "valign": "bottom", "start": 0.8, "end": 4.6 }
+  ]
+}

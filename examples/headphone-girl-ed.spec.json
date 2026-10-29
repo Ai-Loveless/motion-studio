@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/scene-spec.schema.json",
+  "version": 1,
+  "id": "headphone-girl-ed",
+  "brand": "ab-loveless",
+  "song": {
+    "manifest": "C:/Users/babys/Documents/ab-loveless/songs/headphone-girl/song_manifest.json",
+    "track": "master_audio",
+    "segment": "ed_segment"
+  },
+  "timing": { "duration": 10 },
+  "outputs": ["9x16", "16x9"],
+  "layers": [
+    { "id": "bg", "type": "solid", "color": "$night" },
+    { "id": "band", "type": "solid", "color": "$salmon", "box": { "x": 0, "y": 0.62, "w": 1, "h": 0.012 }, "start": { "beat": 1 }, "in": { "preset": "wipe-left", "dur": { "beat": 2 }, "ease": "snap" } },
+    { "id": "title", "type": "text", "text": "ヘッドホンガール", "style": "display", "box": { "x": 0, "y": 0.2, "w": 1, "h": 0.42 }, "valign": "bottom", "start": { "beat": 2 }, "end": { "beat": 12 } },
+    { "id": "artist", "type": "text", "text": "ab-Loveless", "style": "label", "box": { "x": 0, "y": 0.64, "w": 1, "h": 0.2 }, "valign": "top", "start": { "beat": 4 }, "end": { "beat": 12 } },
+    { "id": "beats", "type": "lyrics", "style": "body", "valign": "bottom", "lines": [
+      { "t": { "bar": 0 }, "text": "bar 1" },
+      { "t": { "bar": 1 }, "text": "bar 2" },
+      { "t": { "bar": 2 }, "text": "bar 3" },
+      { "t": { "bar": 3 }, "text": "bar 4" }
+    ] }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "variant-cards",
+  "brand": "the-guest-vocals",
+  "timing": { "duration": 6 },
+  "outputs": ["9x16", "1x1"],
+  "variants": [
+    { "id": "singer-a", "vars": { "name": "Singer A", "role": "Guest Vocal 01" } },
+    { "id": "singer-b", "vars": { "name": "Singer B", "role": "Guest Vocal 02" } }
+  ],
+  "layers": [
+    { "id": "bg", "type": "solid", "color": "$vapor" },
+    { "id": "role", "type": "text", "text": "${role}", "style": "label", "box": { "x": 0, "y": 0, "w": 1, "h": 0.45 }, "valign": "bottom", "start": 0.4, "end": 5.6 },
+    { "id": "name", "type": "text", "text": "${name}", "style": "display", "box": { "x": 0, "y": 0.45, "w": 1, "h": 0.55 }, "valign": "top", "start": 0.7, "end": 5.6 }
+  ]
+}
