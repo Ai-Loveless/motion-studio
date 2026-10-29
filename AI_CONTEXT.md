@@ -32,6 +32,9 @@
   - motion-studio の JIZURA ルートは文字だけの別ルートという位置づけに変更（行・カット単位の同期。`skills/lyric-pv` 冒頭に明記）
   - ユーザーの意向: Skill は claude.ai のそのプロジェクトで育てる。プロジェクト向けに書き直した `telop-motion`、カスタム指示の改訂案、ナレッジ追記案を `handoff/claude-project/` に用意（**未配置**。Chrome 拡張が接続できず、claude.ai 側は読めていない・書けていない）
 
+- 2026-10-29 `ms location`（写真1枚 → Blender ブロックアウト）: `LocationSpec`（schema.ts）、`blender/ms_location.py`（カメラ・部屋の推定、物体の逆投影、CAM_Match＋背景画像、overlay.png、GLB）、`blender/ms_previs_shot.py`（plate 用。人物代役＋等速ドリー、camera.json）。リポジトリ `ai-loveless/-` の exp01 を移植し、教室写真で exp01 と数値一致（物体・カメラ行列の差 0、当てはめ誤差 RMS 3.22px）。`ms render examples/location/classroom-previs.spec.json` で 720x480・5秒 QC PASS
+  - 注釈（画素座標）は手入力。対象は「奥の壁＋左の壁」が写る室内写真のみ
+
 ## 未完了・ブロッカー
 - claude.ai プロジェクトへの配置（Skill のアップロード、カスタム指示の貼り替え、ナレッジ追記）はユーザー作業待ち。リポジトリ `ai-loveless/-` の `.claude/skills/` への反映も未実施（push は要承認）
 - lyric-motion と motion-studio はつながっていない（timing.json を motion-studio で読めない）

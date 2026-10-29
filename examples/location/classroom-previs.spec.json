@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/scene-spec.schema.json",
+  "version": 1,
+  "id": "classroom-previs",
+  "brand": "ab-loveless",
+  "timing": {
+    "fps": 24,
+    "duration": 5
+  },
+  "outputs": [
+    {
+      "id": "480p",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "layers": [
+    {
+      "id": "previs",
+      "type": "plate",
+      "blend": "out/classroom/location.blend",
+      "script": "../../blender/ms_previs_shot.py",
+      "params": {
+        "personX": -1.1,
+        "personY": 7.0,
+        "dolly": 2.4,
+        "holdIn": 1,
+        "move": 3
+      },
+      "transparent": false,
+      "fit": "cover"
+    }
+  ]
+}

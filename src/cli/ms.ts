@@ -2,7 +2,7 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { z } from "zod";
-import { Brand, SceneSpec } from "../spec/schema";
+import { Brand, LocationSpec, SceneSpec } from "../spec/schema";
 import { loadBrand, ROOT } from "../spec/load";
 import { SpecError } from "../spec/plan";
 import { planAll, render, still, verifyInputs } from "../pipeline/render";
@@ -22,6 +22,9 @@ const HELP = `ms <command> [args]
   align    <sections.txt> --mix 2mix.wav --inst inst.wav --out lyrics.lrc [--title t --artist a]
                                        セクション時刻つき歌詞とボーカルから、行ごとの時刻（LRC）を作る
   jizura-catalog --out <dir>           JIZURA の全部品・スタイル・雰囲気の一覧（catalog.md / catalog.json）を書き出す
+  location <name.location.json> [--out-dir d]
+                                       写真1枚と注釈から部屋のブロックアウトを作る（location.blend / .json / .glb / overlay.png）
+                                       ショットは spec の plate レイヤーで location.blend を使う（blender/ms_previs_shot.py）
   new      <spec.json> [--template title-card|lyric-short|variant-cards] [--brand id]
                                        テンプレートから spec を作る
   brands                               登録済み brand の一覧
@@ -147,6 +150,12 @@ async function main() {
 ${join(outDir, "catalog.md")}`);
       return;
     }
+    case "location": {
+      const { buildLocation } = await import("../pipeline/location");
+      const out = buildLocation(need(pos[0], "location ファイル"), { outDir: str(flags["out-dir"]) });
+      console.log(`${join(out, "overlay.png")}  ← 元画像と線が重なっているかを確認`);
+      return;
+    }
     case "new": {
       const target = resolve(need(pos[0], "作成する spec のパス"));
       if (existsSync(target)) throw new SpecError(`既にあります: ${target}`);
@@ -172,7 +181,7 @@ ${join(outDir, "catalog.md")}`);
     }
     case "schema": {
       mkdirSync(join(ROOT, "schema"), { recursive: true });
-      for (const [name, schema] of [["scene-spec", SceneSpec], ["brand", Brand], ["capture", CaptureSpec]] as const) {
+      for (const [name, schema] of [["scene-spec", SceneSpec], ["brand", Brand], ["capture", CaptureSpec], ["location", LocationSpec]] as const) {
         const file = join(ROOT, "schema", `${name}.schema.json`);
         writeFileSync(file, `${JSON.stringify(z.toJSONSchema(schema, { io: "input", unrepresentable: "any" }), null, 2)}\n`);
         console.log(file);

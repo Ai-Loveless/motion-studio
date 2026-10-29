@@ -107,6 +107,20 @@ ms align lyrics_sections.txt --mix 2mix.wav --inst inst.wav --out lyrics.lrc --t
 
 実例: `~/Documents/ab-loveless/songs/headphone-girl/`（lyrics_sections.txt → lyrics.lrc → motion/lyric-video.spec.json）
 
+## 写真からロケーションを作る（ms location → plate）
+
+```bash
+ms location examples/location/classroom.location.json   # → out/classroom/location.blend / location.json / location.glb / overlay.png
+ms render examples/location/classroom-previs.spec.json  # plate レイヤーで location.blend を撮る（5秒・720x480）
+```
+
+- 入力は写真1枚と注釈（`*.location.json`、型は `LocationSpec`）。注釈には画像固有の数値だけを書く：35mm判換算の焦点距離（EXIF）、天井高などの仮定、構造線の画素点（奥の壁・左の壁と天井/床の境界）、奥行き方向に平行な線分（机の端など）、物体の画素座標と置き方（`method`）
+- 解析・組み立ては [blender/ms_location.py](blender/ms_location.py) が Blender 内で行う（追加の依存なし）。カメラの高さ・向きと部屋の寸法を最小二乗で推定し、物体を面へ逆投影して箱にする。照合用カメラ `CAM_Match` に元画像が背景として敷かれる
+- **`overlay.png` で線が元画像に重なっているかを確認してから**ショットに進む。ずれは location.json の `camera.fit`（構造線の再投影誤差）にも出る
+- ショットは spec の `plate` レイヤーで書く。`script` に [blender/ms_previs_shot.py](blender/ms_previs_shot.py)、`params` に人物代役の位置（`personX` `personY`）、ドリー距離（`dolly`、負で後退）、`holdIn` / `move`（秒）。1ショット1ムーブ・等速。plate のキャッシュに `camera.json`（全フレームのカメラと、人物の画面内サイズの開始→終了）が書かれる
+- 現状は「奥の壁＋左の壁」が写っている室内写真が対象。主点は画像中心、レンズ歪みなしと仮定。写っていない面は作らない
+- 例の画像は権利が不明なため含めない（出典は注釈ファイルの `source`）
+
 ## Brand
 
 `brands/<id>/brand.json`。色・書体（ファイル＋SHA-256）・文字スタイル・モーション（イージング／尺／既定の入り・出）・セーフエリア・音量基準。

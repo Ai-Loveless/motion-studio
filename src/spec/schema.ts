@@ -297,6 +297,93 @@ export const SceneSpec = z
   })
   .strict();
 
+// ---- Location（写真1枚 → Blender ブロックアウト。`ms location`） -------------------------
+
+/** 元画像の画素座標 [x, y]（左上原点）。 */
+const Px = z.tuple([z.number(), z.number()]);
+const LocObjBase = {
+  name: z.string().regex(/^[A-Za-z][\w-]*$/), // Blender のオブジェクト名になる
+  type: z.string(), // table / board / door / light / column / radiator など（色分けに使う）
+  confidence: z.enum(["high", "medium", "low"]),
+  note: z.string().optional(),
+};
+
+/**
+ * 物体の置き方。どの面の上にあるとみなして画素から3Dへ戻すかを method で選ぶ。
+ * 寸法の単位は m。
+ */
+export const LocationObject = z.discriminatedUnion("method", [
+  // 天板の4隅（手前左, 手前右, 奥右, 奥左）→ assumptions.tableHeight の面へ。床から天板までの箱
+  z.object({ ...LocObjBase, method: z.literal("table-top"), px: z.array(Px).length(4), clipToRightWall: z.number().min(0).optional() }).strict(),
+  // 奥の縁だけ見える机（手前は画面外）。縁の2点と、手前側へ伸ばす奥行き
+  z.object({ ...LocObjBase, method: z.literal("table-back-edge"), px: z.array(Px).length(2), depth: z.number().positive() }).strict(),
+  // 奥の壁に貼られた長方形（左上, 右上, 左下, 右下）
+  z.object({ ...LocObjBase, method: z.literal("back-wall-rect"), px: z.array(Px).length(4), thickness: z.number().positive().default(0.03) }).strict(),
+  // 左の壁の開口（上端の手前・奥の2点）。床から上端まで
+  z.object({ ...LocObjBase, method: z.literal("left-wall-top-edge"), px: z.array(Px).length(2) }).strict(),
+  // 奥の壁と平行に立つ板（上端の左右2点）。床から上端まで。offset は奥の壁からの距離 [近, 遠]
+  z
+    .object({ ...LocObjBase, method: z.literal("back-wall-top-edge"), px: z.array(Px).length(2), offset: z.tuple([z.number(), z.number()]), trimLeft: z.number().default(0) })
+    .strict(),
+  // 天井面の長方形（左下, 右上の2点）
+  z.object({ ...LocObjBase, method: z.literal("ceiling-rect"), px: z.array(Px).length(2) }).strict(),
+  // 天井まで届く柱。前面の上端2点から、右の壁・奥の壁まで
+  z.object({ ...LocObjBase, method: z.literal("ceiling-edge-to-right-back"), px: z.array(Px).length(2) }).strict(),
+  // 右の壁沿いの低い物。床際の2点、高さ [下, 上]、壁からの厚み、奥へ足す長さ
+  z
+    .object({
+      ...LocObjBase,
+      method: z.literal("floor-against-right-wall"),
+      px: z.array(Px).length(2),
+      height: z.tuple([z.number(), z.number()]),
+      thickness: z.number().positive(),
+      extend: z.number().min(0).default(0),
+    })
+    .strict(),
+]);
+
+/**
+ * 写真1枚から部屋のブロックアウトを作るための注釈。画像固有の数値（画素座標・仮定）はすべてここに書く。
+ * 座標系（出力）: Blender Z-up、m。原点はカメラ真下の床、+Y が奥の壁の方向。
+ * 現状は「奥の壁＋左の壁」が写っている室内写真が対象。
+ */
+export const LocationSpec = z
+  .object({
+    $schema: z.string().optional(),
+    version: z.literal(1),
+    id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+    image: z.string(), // 注釈ファイルからの相対パス
+    lens35mm: z.number().positive(), // 35mm判換算の焦点距離（EXIF とメーカー仕様から）
+    source: z.record(z.string(), z.unknown()).default({}), // 出典・権利・EXIF などのメモ（出力にそのまま写す）
+    assumptions: z
+      .object({
+        ceilingHeight: z.number().positive(), // 部屋全体の縮尺はこの値に比例する
+        tableHeight: z.number().positive().default(0.75),
+        notes: z.record(z.string(), z.string()).default({}),
+      })
+      .strict(),
+    /** 既知の3D直線上にある画素点。カメラと部屋の推定に使う */
+    structureLines: z
+      .object({
+        leftWallCeiling: z.array(Px).default([]),
+        backWallCeiling: z.array(Px).default([]),
+        backWallFloor: z.array(Px).default([]),
+        backLeftCorner: z.array(Px).default([]),
+      })
+      .strict()
+      .refine((s) => s.backWallCeiling.length + s.backWallFloor.length >= 2, { message: "backWallCeiling / backWallFloor に合わせて2点以上必要です" })
+      .refine((s) => s.leftWallCeiling.length + s.backLeftCorner.length >= 2, { message: "leftWallCeiling / backLeftCorner に合わせて2点以上必要です" }),
+    /** 奥行き方向（奥の壁に垂直）に平行とみなす線分。机の端など。左右の向き（ヨー）を決めるのに使う */
+    depthParallel: z.array(z.tuple([Px, Px])).default([]),
+    /** 右の壁と床の境界の点（無ければ右の壁は作らない） */
+    rightWallFloor: z.array(Px).default([]),
+    objects: z.array(LocationObject).default([]),
+    notReconstructed: z.array(z.string()).default([]),
+  })
+  .strict();
+
+export type LocationSpec = z.infer<typeof LocationSpec>;
+
 // ---- Brand ---------------------------------------------------------------
 
 export const Brand = z

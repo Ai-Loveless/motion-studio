@@ -1,0 +1,385 @@
+{
+ "$schema": "../../schema/location.schema.json",
+ "version": 1,
+ "id": "classroom",
+ "image": "classroom.jpg",
+ "lens35mm": 38,
+ "source": {
+  "origin": "Hugging Face: Voxel51/IndoorSceneRecognition (MIT Indoor Scenes), classroom/DCP_1461grande.jpg",
+  "rights": "研究・実験用の借用。公開物には使わない",
+  "exif": {
+   "camera": "KODAK DX3500",
+   "focal_mm": 6.1,
+   "focal_35mm_equiv": 38
+  },
+  "note": "画像は権利が不明なためリポジトリに含めない。上記の出典から取得して classroom.jpg として置く"
+ },
+ "assumptions": {
+  "ceilingHeight": 2.8,
+  "tableHeight": 0.76,
+  "notes": {
+   "ceilingHeight": "仮定。ドア枠上端が2.06〜2.10mに出ることで整合を確認",
+   "tableHeight": "右の机の側板（天板縁 y=800 と床際 y=1075）から実測"
+  }
+ },
+ "structureLines": {
+  "leftWallCeiling": [
+   [
+    50,
+    52
+   ],
+   [
+    465,
+    207
+   ]
+  ],
+  "backWallCeiling": [
+   [
+    480,
+    207
+   ],
+   [
+    1000,
+    200
+   ],
+   [
+    1500,
+    194
+   ]
+  ],
+  "backWallFloor": [
+   [
+    720,
+    866
+   ],
+   [
+    980,
+    862
+   ]
+  ],
+  "backLeftCorner": [
+   [
+    464,
+    240
+   ],
+   [
+    464,
+    330
+   ]
+  ]
+ },
+ "depthParallel": [
+  [
+   [
+    668,
+    851
+   ],
+   [
+    740,
+    806
+   ]
+  ],
+  [
+   [
+    1003,
+    812
+   ],
+   [
+    1050,
+    745
+   ]
+  ],
+  [
+   [
+    1263,
+    812
+   ],
+   [
+    1258,
+    748
+   ]
+  ],
+  [
+   [
+    50,
+    52
+   ],
+   [
+    465,
+    207
+   ]
+  ]
+ ],
+ "rightWallFloor": [
+  [
+   1725,
+   998
+  ],
+  [
+   1745,
+   1000
+  ]
+ ],
+ "objects": [
+  {
+   "name": "Table_L_front",
+   "type": "table",
+   "method": "table-top",
+   "px": [
+    [
+     70,
+     833
+    ],
+    [
+     668,
+     851
+    ],
+    [
+     740,
+     806
+    ],
+    [
+     135,
+     793
+    ]
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "Table_L_back",
+   "type": "table",
+   "method": "table-top",
+   "px": [
+    [
+     340,
+     763
+    ],
+    [
+     790,
+     765
+    ],
+    [
+     838,
+     741
+    ],
+    [
+     340,
+     733
+    ]
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "Table_R_end",
+   "type": "table",
+   "method": "table-top",
+   "px": [
+    [
+     1003,
+     801
+    ],
+    [
+     1263,
+     801
+    ],
+    [
+     1258,
+     748
+    ],
+    [
+     1050,
+     745
+    ]
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "Table_R_long",
+   "type": "table",
+   "method": "table-top",
+   "px": [
+    [
+     1265,
+     803
+    ],
+    [
+     1800,
+     803
+    ],
+    [
+     1765,
+     757
+    ],
+    [
+     1262,
+     750
+    ]
+   ],
+   "confidence": "medium",
+   "clipToRightWall": 0.1
+  },
+  {
+   "name": "Table_front_partial",
+   "type": "table",
+   "method": "table-back-edge",
+   "px": [
+    [
+     0,
+     1112
+    ],
+    [
+     950,
+     1062
+    ]
+   ],
+   "confidence": "low",
+   "depth": 0.8,
+   "note": "奥の縁のみ可視。手前側は画面外で推定"
+  },
+  {
+   "name": "Whiteboard",
+   "type": "board",
+   "method": "back-wall-rect",
+   "px": [
+    [
+     702,
+     342
+    ],
+    [
+     1377,
+     342
+    ],
+    [
+     702,
+     639
+    ],
+    [
+     1377,
+     639
+    ]
+   ],
+   "confidence": "high",
+   "thickness": 0.03,
+   "note": "奥の壁面上。外形4隅から"
+  },
+  {
+   "name": "Door_opening",
+   "type": "door",
+   "method": "left-wall-top-edge",
+   "px": [
+    [
+     375,
+     355
+    ],
+    [
+     462,
+     378
+    ]
+   ],
+   "confidence": "medium",
+   "note": "左壁の開口。枠の上端2点から（下端は机に隠れる）"
+  },
+  {
+   "name": "Door_leaf",
+   "type": "door",
+   "method": "back-wall-top-edge",
+   "px": [
+    [
+     446,
+     385
+    ],
+    [
+     652,
+     385
+    ]
+   ],
+   "confidence": "low",
+   "offset": [
+    0.06,
+    0.1
+   ],
+   "trimLeft": 0.05,
+   "note": "開いた扉。奥の壁と平行と仮定"
+  },
+  {
+   "name": "Light_far",
+   "type": "light",
+   "method": "ceiling-rect",
+   "px": [
+    [
+     986,
+     153
+    ],
+    [
+     1341,
+     126
+    ]
+   ],
+   "confidence": "medium",
+   "note": "天井面上"
+  },
+  {
+   "name": "Light_near",
+   "type": "light",
+   "method": "ceiling-rect",
+   "px": [
+    [
+     954,
+     48
+    ],
+    [
+     1440,
+     0
+    ]
+   ],
+   "confidence": "low",
+   "note": "天井面上。画面上端で切れる"
+  },
+  {
+   "name": "Column_back_right",
+   "type": "column",
+   "method": "ceiling-edge-to-right-back",
+   "px": [
+    [
+     1548,
+     170
+    ],
+    [
+     1620,
+     170
+    ]
+   ],
+   "confidence": "low",
+   "note": "前面の上端のみ可視。天井まで届くと仮定"
+  },
+  {
+   "name": "Radiator",
+   "type": "radiator",
+   "method": "floor-against-right-wall",
+   "px": [
+    [
+     1760,
+     1050
+    ],
+    [
+     1800,
+     1090
+    ]
+   ],
+   "confidence": "low",
+   "thickness": 0.12,
+   "height": [
+    0.12,
+    0.85
+   ],
+   "extend": 0.3,
+   "note": "下端の一部のみ可視。長さは推定"
+  }
+ ],
+ "notReconstructed": [
+  "椅子（約12脚）",
+  "左手前の柱の出っ張り",
+  "天井の段差・梁",
+  "カメラ背後の壁と面"
+ ]
+}
