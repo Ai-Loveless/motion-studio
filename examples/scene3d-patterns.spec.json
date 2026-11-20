@@ -1,0 +1,43 @@
+{
+  "$schema": "../schema/scene-spec.schema.json",
+  "version": 1,
+  "id": "scene3d-patterns",
+  "brand": "ab-loveless",
+  "timing": { "duration": 12, "fps": 30, "bpm": 120 },
+  "outputs": ["16x9", "9x16"],
+  "layers": [
+    { "id": "bg", "type": "solid", "color": "$night" },
+    {
+      "id": "space", "type": "scene3d", "seed": 7, "fade": [30, 90],
+      "camera": {
+        "fov": 40,
+        "keys": [
+          { "t": 0, "pos": [0, 0, 10] },
+          { "t": { "bar": 1 }, "pos": [0, 0.3, 9] },
+          { "t": { "bar": 2 }, "pos": [-6, 1.5, 7], "look": [0, 0, 0], "roll": -8, "cut": true },
+          { "t": { "bar": 3 }, "pos": [-4, 1, 6], "look": [0, 0, 0], "roll": -4, "ease": "linear" },
+          { "t": { "bar": 3 }, "pos": [5, -1.5, 6], "look": [0, 0, 0], "roll": 10, "cut": true },
+          { "t": { "bar": 4 }, "pos": [0, 0, 10], "look": [0, 0, -20], "ease": "standard" },
+          { "t": { "bar": 5.5 }, "pos": [0, 0, -52], "look": [0, 0, -80], "ease": "standard" }
+        ],
+        "shake": [ { "t": { "beat": 4 }, "amp": 0.35, "dur": 0.45 } ],
+        "pulse": { "push": 0.35 }
+      },
+      "items": [
+        { "id": "dust", "kind": "points", "count": 2500, "box": [60, 36, 140], "at": [0, 0, -40], "size": 0.07, "color": "$cream", "opacity": 0.8, "drift": [0, 0, 6] },
+        { "id": "floor", "kind": "grid", "at": [0, -3.2, -40], "size": [80, 160], "step": 2.5, "color": "$cream", "opacity": 0.35, "drift": 6 },
+        { "id": "title", "kind": "text", "text": "ゼツヤク", "style": "display", "size": 2.2, "depth": 0.5,
+          "start": { "beat": 2 }, "end": { "bar": 4.5 },
+          "in": { "preset": "slam", "dur": { "beat": 2 }, "by": "char", "stagger": 0.06 },
+          "out": { "preset": "shatter", "dur": { "beat": 3 }, "by": "char", "stagger": 0.05 },
+          "pulse": { "scale": 0.03 } },
+        { "id": "w1", "kind": "text", "text": "絶対", "style": "display", "size": 2.4, "depth": 0.4, "at": [-2.2, 0.8, -18], "rot": [0, 18, 0],
+          "start": { "bar": 3.5 }, "in": { "preset": "fly", "dur": { "beat": 2 }, "by": "char", "stagger": 0.08 } },
+        { "id": "w2", "kind": "text", "text": "約束", "style": "display", "size": 2.4, "depth": 0.4, "at": [2.4, -0.6, -32], "rot": [0, -18, 0],
+          "start": { "bar": 3.5 }, "in": { "preset": "spin", "dur": { "beat": 2 } } },
+        { "id": "w3", "kind": "text", "text": "NOW\nSTREAMING", "style": "title", "size": 1.4, "at": [0, 0, -72],
+          "start": { "bar": 4 }, "in": { "preset": "drop", "dur": { "beat": 2 }, "by": "char", "stagger": 0.03 } }
+      ]
+    }
+  ]
+}

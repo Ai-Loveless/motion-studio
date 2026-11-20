@@ -1,0 +1,925 @@
+{
+  "$schema": "../schema/scene-spec.schema.json",
+  "version": 1,
+  "id": "motion-patterns",
+  "brand": "ab-loveless",
+  "timing": {
+    "duration": 6,
+    "fps": 30,
+    "bpm": 120
+  },
+  "outputs": [
+    "16x9"
+  ],
+  "layers": [
+    {
+      "id": "bg",
+      "type": "solid",
+      "color": "$night"
+    },
+    {
+      "id": "name-fade",
+      "type": "text",
+      "text": "fade",
+      "style": "label",
+      "box": {
+        "x": 0.0,
+        "y": 0.03,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "fade",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.0,
+        "y": 0.087,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "fade",
+        "dur": 1.0,
+        "ease": "standard"
+      },
+      "out": {
+        "preset": "fade",
+        "dur": 1.0,
+        "ease": "exit"
+      }
+    },
+    {
+      "id": "name-rise",
+      "type": "text",
+      "text": "rise",
+      "style": "label",
+      "box": {
+        "x": 0.25,
+        "y": 0.03,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "rise",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.25,
+        "y": 0.087,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "rise",
+        "dur": 1.0,
+        "ease": "standard"
+      },
+      "out": {
+        "preset": "rise",
+        "dur": 1.0,
+        "ease": "exit"
+      }
+    },
+    {
+      "id": "name-drop",
+      "type": "text",
+      "text": "drop",
+      "style": "label",
+      "box": {
+        "x": 0.5,
+        "y": 0.03,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "drop",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.5,
+        "y": 0.087,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "drop",
+        "dur": 1.0,
+        "ease": "standard"
+      },
+      "out": {
+        "preset": "drop",
+        "dur": 1.0,
+        "ease": "exit"
+      }
+    },
+    {
+      "id": "name-slide-left",
+      "type": "text",
+      "text": "slide-left",
+      "style": "label",
+      "box": {
+        "x": 0.75,
+        "y": 0.03,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "slide-left",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.75,
+        "y": 0.087,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "slide-left",
+        "dur": 1.0,
+        "ease": "standard"
+      },
+      "out": {
+        "preset": "slide-left",
+        "dur": 1.0,
+        "ease": "exit"
+      }
+    },
+    {
+      "id": "name-slide-right",
+      "type": "text",
+      "text": "slide-right",
+      "style": "label",
+      "box": {
+        "x": 0.0,
+        "y": 0.22,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "slide-right",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.0,
+        "y": 0.277,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "slide-right",
+        "dur": 1.0,
+        "ease": "standard"
+      },
+      "out": {
+        "preset": "slide-right",
+        "dur": 1.0,
+        "ease": "exit"
+      }
+    },
+    {
+      "id": "name-scale",
+      "type": "text",
+      "text": "scale",
+      "style": "label",
+      "box": {
+        "x": 0.25,
+        "y": 0.22,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "scale",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.25,
+        "y": 0.277,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "scale",
+        "dur": 1.0,
+        "ease": "standard"
+      },
+      "out": {
+        "preset": "scale",
+        "dur": 1.0,
+        "ease": "exit"
+      }
+    },
+    {
+      "id": "name-pop",
+      "type": "text",
+      "text": "pop",
+      "style": "label",
+      "box": {
+        "x": 0.5,
+        "y": 0.22,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "pop",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.5,
+        "y": 0.277,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "pop",
+        "dur": 1.0,
+        "ease": "standard"
+      },
+      "out": {
+        "preset": "pop",
+        "dur": 1.0,
+        "ease": "exit"
+      }
+    },
+    {
+      "id": "name-blur",
+      "type": "text",
+      "text": "blur",
+      "style": "label",
+      "box": {
+        "x": 0.75,
+        "y": 0.22,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "blur",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.75,
+        "y": 0.277,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "blur",
+        "dur": 1.0,
+        "ease": "standard"
+      },
+      "out": {
+        "preset": "blur",
+        "dur": 1.0,
+        "ease": "exit"
+      }
+    },
+    {
+      "id": "name-wipe-left",
+      "type": "text",
+      "text": "wipe-left",
+      "style": "label",
+      "box": {
+        "x": 0.0,
+        "y": 0.41000000000000003,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "wipe-left",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.0,
+        "y": 0.467,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "wipe-left",
+        "dur": 1.0,
+        "ease": "standard"
+      },
+      "out": {
+        "preset": "wipe-left",
+        "dur": 1.0,
+        "ease": "exit"
+      }
+    },
+    {
+      "id": "name-wipe-right",
+      "type": "text",
+      "text": "wipe-right",
+      "style": "label",
+      "box": {
+        "x": 0.25,
+        "y": 0.41000000000000003,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "wipe-right",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.25,
+        "y": 0.467,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "wipe-right",
+        "dur": 1.0,
+        "ease": "standard"
+      },
+      "out": {
+        "preset": "wipe-right",
+        "dur": 1.0,
+        "ease": "exit"
+      }
+    },
+    {
+      "id": "name-flicker",
+      "type": "text",
+      "text": "flicker",
+      "style": "label",
+      "box": {
+        "x": 0.5,
+        "y": 0.41000000000000003,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "flicker",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.5,
+        "y": 0.467,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "flicker",
+        "dur": 1.0,
+        "ease": "standard"
+      },
+      "out": {
+        "preset": "flicker",
+        "dur": 1.0,
+        "ease": "exit"
+      }
+    },
+    {
+      "id": "name-track",
+      "type": "text",
+      "text": "track",
+      "style": "label",
+      "box": {
+        "x": 0.75,
+        "y": 0.41000000000000003,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "track",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.75,
+        "y": 0.467,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "track",
+        "dur": 1.0,
+        "ease": "standard"
+      },
+      "out": {
+        "preset": "track",
+        "dur": 1.0,
+        "ease": "exit"
+      }
+    },
+    {
+      "id": "name-mask-up",
+      "type": "text",
+      "text": "mask-up",
+      "style": "label",
+      "box": {
+        "x": 0.0,
+        "y": 0.6000000000000001,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "mask-up",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.0,
+        "y": 0.657,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "mask-up",
+        "dur": 1.0,
+        "ease": "standard"
+      },
+      "out": {
+        "preset": "mask-up",
+        "dur": 1.0,
+        "ease": "exit"
+      }
+    },
+    {
+      "id": "name-mask-down",
+      "type": "text",
+      "text": "mask-down",
+      "style": "label",
+      "box": {
+        "x": 0.25,
+        "y": 0.6000000000000001,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "mask-down",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.25,
+        "y": 0.657,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "mask-down",
+        "dur": 1.0,
+        "ease": "standard"
+      },
+      "out": {
+        "preset": "mask-down",
+        "dur": 1.0,
+        "ease": "exit"
+      }
+    },
+    {
+      "id": "name-fade-char",
+      "type": "text",
+      "text": "fade  by: char",
+      "style": "label",
+      "box": {
+        "x": 0.5,
+        "y": 0.6000000000000001,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "fade-char",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.5,
+        "y": 0.657,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "fade",
+        "dur": 0.5,
+        "ease": "standard",
+        "by": "char",
+        "stagger": 0.12
+      },
+      "out": {
+        "preset": "fade",
+        "dur": 0.5,
+        "ease": "exit",
+        "by": "char",
+        "stagger": 0.12
+      }
+    },
+    {
+      "id": "name-rise-char",
+      "type": "text",
+      "text": "rise  by: char",
+      "style": "label",
+      "box": {
+        "x": 0.75,
+        "y": 0.6000000000000001,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "rise-char",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.75,
+        "y": 0.657,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "rise",
+        "dur": 0.5,
+        "ease": "standard",
+        "by": "char",
+        "stagger": 0.12
+      },
+      "out": {
+        "preset": "rise",
+        "dur": 0.5,
+        "ease": "exit",
+        "by": "char",
+        "stagger": 0.12
+      }
+    },
+    {
+      "id": "name-pop-char",
+      "type": "text",
+      "text": "pop  by: char",
+      "style": "label",
+      "box": {
+        "x": 0.0,
+        "y": 0.79,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "pop-char",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.0,
+        "y": 0.847,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "pop",
+        "dur": 0.5,
+        "ease": "standard",
+        "by": "char",
+        "stagger": 0.12
+      },
+      "out": {
+        "preset": "pop",
+        "dur": 0.5,
+        "ease": "exit",
+        "by": "char",
+        "stagger": 0.12
+      }
+    },
+    {
+      "id": "name-blur-char",
+      "type": "text",
+      "text": "blur  by: char",
+      "style": "label",
+      "box": {
+        "x": 0.25,
+        "y": 0.79,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "blur-char",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.25,
+        "y": 0.847,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "blur",
+        "dur": 0.5,
+        "ease": "standard",
+        "by": "char",
+        "stagger": 0.12
+      },
+      "out": {
+        "preset": "blur",
+        "dur": 0.5,
+        "ease": "exit",
+        "by": "char",
+        "stagger": 0.12
+      }
+    },
+    {
+      "id": "name-mask-up-char",
+      "type": "text",
+      "text": "mask-up  by: char",
+      "style": "label",
+      "box": {
+        "x": 0.5,
+        "y": 0.79,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "mask-up-char",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.5,
+        "y": 0.847,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "mask-up",
+        "dur": 0.5,
+        "ease": "standard",
+        "by": "char",
+        "stagger": 0.12
+      },
+      "out": {
+        "preset": "mask-up",
+        "dur": 0.5,
+        "ease": "exit",
+        "by": "char",
+        "stagger": 0.12
+      }
+    },
+    {
+      "id": "name-flicker-char",
+      "type": "text",
+      "text": "flicker  by: char",
+      "style": "label",
+      "box": {
+        "x": 0.75,
+        "y": 0.79,
+        "w": 0.25,
+        "h": 0.056999999999999995
+      },
+      "valign": "bottom",
+      "in": {
+        "preset": "none"
+      },
+      "out": {
+        "preset": "none"
+      }
+    },
+    {
+      "id": "flicker-char",
+      "type": "text",
+      "text": "ゼツヤク",
+      "style": "title",
+      "box": {
+        "x": 0.75,
+        "y": 0.847,
+        "w": 0.25,
+        "h": 0.11399999999999999
+      },
+      "valign": "center",
+      "start": 0.5,
+      "end": 5.5,
+      "in": {
+        "preset": "flicker",
+        "dur": 0.5,
+        "ease": "standard",
+        "by": "char",
+        "stagger": 0.12
+      },
+      "out": {
+        "preset": "flicker",
+        "dur": 0.5,
+        "ease": "exit",
+        "by": "char",
+        "stagger": 0.12
+      }
+    }
+  ]
+}

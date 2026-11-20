@@ -13,6 +13,12 @@ import { formatQc, qc } from "./qc";
 
 type Log = (s: string) => void;
 
+/** scene3d（WebGL）を含む plan だけ GPU 描画を有効にする。含まない plan の描画結果は変えない。 */
+function chromiumFor(plan: RenderPlan) {
+  const uses3d = [...plan.layers, ...plan.scenes.flatMap((s) => s.layers)].some((l) => l.type === "scene3d");
+  return uses3d ? { chromiumOptions: { gl: "angle" as const } } : {};
+}
+
 /** 描画結果に影響するコード（Remotion 側と plan）のハッシュ。コードが変われば再レンダーされる。 */
 function codeHash() {
   const h = createHash("sha256");
@@ -112,7 +118,7 @@ export async function render(specPath: string, opts: RenderOptions = {}) {
     for (const { plan, file, dir, key } of todo) {
       log(`▶ ${spec.id} ${plan.variant ?? "-"}/${plan.output.id}`);
       const inputProps = { plan };
-      const composition = await selectComposition({ serveUrl, id: "Spec", inputProps });
+      const composition = await selectComposition({ serveUrl, id: "Spec", inputProps, ...chromiumFor(plan) });
       mkdirSync(dir, { recursive: true });
       let last = -1;
       await renderMedia({
@@ -120,6 +126,7 @@ export async function render(specPath: string, opts: RenderOptions = {}) {
         composition,
         inputProps,
         outputLocation: file,
+        ...chromiumFor(plan),
         codec: plan.output.codec,
         ...(plan.output.codec === "h264" ? { crf: 16, pixelFormat: "yuv420p" as const, colorSpace: "bt709" as const } : { proResProfile: "4444" as const }),
         audioCodec: plan.output.codec === "h264" ? "aac" : "pcm-16",
@@ -153,11 +160,11 @@ export async function still(specPath: string, at: number, opts: { output?: strin
   const { serveUrl, cleanup } = await prepare([plan], log);
   try {
     const inputProps = { plan };
-    const composition = await selectComposition({ serveUrl, id: "Spec", inputProps });
+    const composition = await selectComposition({ serveUrl, id: "Spec", inputProps, ...chromiumFor(plan) });
     const name = `${plan.specId}${plan.variant ? `.${plan.variant}` : ""}.${plan.output.id}.f${frame}.png`;
     const out = resolve(opts.out ?? join(dirname(resolve(specPath)), "out", "stills", name));
     mkdirSync(dirname(out), { recursive: true });
-    await renderStill({ serveUrl, composition, inputProps, frame, output: out });
+    await renderStill({ serveUrl, composition, inputProps, frame, output: out, ...chromiumFor(plan) });
     return out;
   } finally {
     cleanup();
