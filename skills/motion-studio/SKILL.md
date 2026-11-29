@@ -35,6 +35,7 @@ description: ブランド統一されたモーショングラフィック（タ�
 - 山場のフラッシュ: 白の `solid` を1拍だけ置いて `out: fade`（opacity 0.5 以下、繰り返さない）
 - 選び方の目安: 静かな区間は `fade` / `track` / `mask-up`、山場は `pop` や `scale` を1か所だけ。1本の中で使う型は3種類までに抑える
 - MV の歌詞パートを 3D で → scene3d の `kind: "lyrics"`（`lrc` + `lrcStart`）と `camera.follow`。数行で「歌い出しで文字が叩きつけられ、行を砕きながら次の行へ飛び込む」が組める。実例 `songs/headphone-girl/motion/bridge-3d.spec.json`（in: slam 1文字ずつ、out: shatter、follow.shake、最後の間奏の頭に shake + フラッシュ）。拍の位置は切り出し前に2区間で測り、小節の頭から切り出して `beatOffset` を 0 にする
+- 1曲を通すときは全編を同じ型にしない。区間ごとに scene3d レイヤーを分け、`camera.follow.path`（dive / fall / orbit）と `cut`、in / out の型を変える。曲の流れ（静→動、暗→明）に合わせ、最大の山は1か所。実例 `songs/out-of-the-dark/motion/lyric-3d-v2.spec.json`
 - scene3d の組み方の目安: 山場に `slam` + `camera.shake` + フラッシュを同じ時刻に置く。サビの間は小節ごとに `cut` でカメラを切り返す。区間の終わりは `shatter` で砕き、次の文字へカメラをすり抜けさせる。確認は時間順の still を並べて行う（1枚では動きがわからない）
 - 短いタイトルを `jizura` で出さない（文字の並びと色がブランドから外れる。2026-11-17 に確認）
 

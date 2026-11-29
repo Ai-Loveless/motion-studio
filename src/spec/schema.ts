@@ -191,6 +191,19 @@ export const Item3D = z.discriminatedUnion("kind", [
   z
     .object({
       ...Item3DBase,
+      kind: z.literal("rain"), // 降る線（雨）。範囲の下端まで落ちたら上へ戻る
+      count: z.number().int().positive().max(20000).default(1200),
+      box: Vec3.default([40, 30, 60]), // 降らす範囲（中心は at）
+      at: Vec3.default([0, 0, -20]),
+      length: z.number().positive().default(0.8), // 1本の長さ
+      speed: z.number().positive().default(18), // 1秒あたりに落ちる量
+      slant: z.number().default(0), // 斜め（落ちる 1 あたりの横の動き。正で右へ流れる）
+      color: Color.optional(),
+    })
+    .strict(),
+  z
+    .object({
+      ...Item3DBase,
       kind: z.literal("grid"), // 床や天井の格子
       at: Vec3.default([0, -3, -20]),
       rot: Vec3.default([0, 0, 0]),
@@ -231,6 +244,14 @@ export const Camera3D = z
         drift: z.number().min(0).default(0.8), // 止まっている間に前へ進む量
         approach: z.number().min(0).default(10), // 最初の行へ近づき始める位置（1行目からの距離の上乗せ）
         shake: z.number().min(0).default(0), // 着いた瞬間の揺れ（0 で揺らさない）
+        /**
+         * 行の並べ方とカメラの進み方。dive: 奥へ並べて前へ飛び込む。fall: 下へ並べて落ちていく。
+         * orbit: 奥へ並べ、止まっている間に行の周りを sweep 度回り込む
+         */
+        path: z.enum(["dive", "fall", "orbit"]).default("dive"),
+        sweep: z.number().min(0).max(120).default(50), // orbit で回り込む角度（度）
+        /** 飛ばずに切り替える。行の入りが歌い出しで終わるよう、入りの頭で次の行へ切り替える */
+        cut: z.boolean().default(false),
       })
       .strict()
       .optional(),

@@ -17,6 +17,8 @@ const LAYERS = 14; // 厚みを表す重ね枚数
 const FADE_GLSL = `
   uniform vec2 uFade; // x: 薄くなり始める距離, y: 消える距離（x < 0 なら薄くしない）
   float fadeBy(float dist) { return uFade.x < 0.0 ? 1.0 : 1.0 - smoothstep(uFade.x, uFade.y, dist); }
+  // カメラのすぐ前（突き抜ける直前）の物は薄くする。大写しの文字や点が画面を覆わないように
+  float nearBy(float dist, float lo, float hi) { return smoothstep(lo, hi, dist); }
 `;
 
 const GLYPH_VERT = `
@@ -54,7 +56,7 @@ const GLYPH_FRAG = `
   void main() {
     // 砕けている間は裏の板を消す（破片に重ね板の縞が出ないように）
     float back = 1.0 - uBack * clamp(uShatterF * 4.0, 0.0, 1.0);
-    float a = texture2D(uMap, vUv).a * uOpacity * fadeBy(vDist) * back;
+    float a = texture2D(uMap, vUv).a * uOpacity * fadeBy(vDist) * nearBy(vDist, 1.2, 3.2) * back;
     if (a < 0.004) discard;
     gl_FragColor = vec4(uColor, a);
   }
@@ -75,7 +77,7 @@ const FLAT_FRAG = (round: boolean) => `
   varying float vDist;
   ${FADE_GLSL}
   void main() {
-    float a = uOpacity * fadeBy(vDist);
+    float a = uOpacity * fadeBy(vDist) * nearBy(vDist, 0.4, 1.6);
     ${round ? "vec2 d = gl_PointCoord - 0.5; a *= 1.0 - smoothstep(0.35, 0.5, length(d));" : ""}
     if (a < 0.004) discard;
     gl_FragColor = vec4(uColor, a);
@@ -292,6 +294,43 @@ function buildStage(canvas: HTMLCanvasElement, layer: PlanScene3D): Stage {
         const arr = attr.array as Float32Array;
         for (let i = 0; i < item.count; i++) {
           for (let a = 0; a < 3; a++) arr[i * 3 + a] = wrap(basePos[i * 3 + a] + item.driftPerFrame[a] * frame, item.box[a] / 2);
+        }
+        attr.needsUpdate = true;
+      });
+    } else if (item.kind === "rain") {
+      // 1本 = 線分1つ。上端は下端から length 上、slant だけ横へずらす
+      const base = new Float32Array(item.count * 3);
+      for (let i = 0; i < item.count; i++) for (let a = 0; a < 3; a++) base[i * 3 + a] = (rand() - 0.5) * item.box[a];
+      const geo = new THREE.BufferGeometry();
+      const attr = new THREE.BufferAttribute(new Float32Array(item.count * 6), 3);
+      geo.setAttribute("position", attr);
+      const mat = new THREE.ShaderMaterial({
+        vertexShader: FLAT_VERT,
+        fragmentShader: FLAT_FRAG(false),
+        uniforms: {
+          uColor: { value: new THREE.Color(item.color) },
+          uOpacity: { value: item.opacity },
+          uFade: { value: fade },
+          uSize: { value: 0 },
+        },
+        transparent: true,
+        depthWrite: false,
+      });
+      disposables.push(geo, mat);
+      const lines = new THREE.LineSegments(geo, mat);
+      lines.frustumCulled = false;
+      lines.renderOrder = -15;
+      root.add(lines);
+      updaters.push((frame) => {
+        root.visible = visible(frame);
+        if (!root.visible) return;
+        const arr = attr.array as Float32Array;
+        const fall = item.fallPerFrame * frame;
+        for (let i = 0; i < item.count; i++) {
+          const y = wrap(base[i * 3 + 1] - fall, item.box[1] / 2);
+          const x = wrap(base[i * 3] + item.slant * fall, item.box[0] / 2);
+          const z = base[i * 3 + 2];
+          arr.set([x, y, z, x - item.slant * item.length, y + item.length, z], i * 6);
         }
         attr.needsUpdate = true;
       });

@@ -101,6 +101,9 @@ export type LyricParams = {
   distance: number; // カメラと行の最短距離
   side: number; // カメラを行の正面から横へずらす量（行ごとに左右交互）
   roll: number; // カメラの傾き（行ごとに左右交互、度）
+  /** 並べ方。dive: 奥へ、fall: 下へ、orbit: 奥へ並べてカメラが回り込む（既定 dive） */
+  path?: "dive" | "fall" | "orbit";
+  sweep?: number; // orbit で回り込む角度（度）
   inFrames: number; // 入りの長さ（1文字ずつなら最後の文字まで）。歌い出しで入り終わるよう、その分だけ早く出す
   layerFrom: number; // 歌詞の物の範囲（レイヤー先頭基準）
   layerTo: number;
@@ -115,76 +118,124 @@ export type LyricPlaced = {
   /** カメラの位置（この行を見るとき） */
   eye: V3;
   roll: number;
+  /** 止まっている間にカメラが進む向き（長さ 1） */
+  dir: V3;
+  /** orbit のとき、行の周りを a0 → a1 度回る（半径は eye までの距離、高さは eye と同じ） */
+  orbit?: { a0: number; a1: number; radius: number };
 };
 
-/** 行を奥へ並べる。i 行目は i-1 行目より奥、左右・上下は seed で散らす。 */
+/** 行を並べる。dive / orbit は i 行目を i-1 行目より奥へ、fall は下へ。左右・上下は seed で散らす。 */
 export function placeLyrics(lines: LyricInput[], p: LyricParams): LyricPlaced[] {
   const r = rng(p.seed * 7349 + 17);
-  const halfH = Math.tan((p.fov * Math.PI) / 360) * (16 / 9); // 16:9 での横の半画角の tan
+  const path = p.path ?? "dive";
+  const tanV = Math.tan((p.fov * Math.PI) / 360);
+  const halfH = tanV * (16 / 9); // 16:9 での横の半画角の tan
   let z = p.at[2];
+  let y = p.at[1];
+  let prevDrop = 0;
   return lines.map((ln, i) => {
     const text = wrapLyric(ln.text, p.maxUnits);
     const m = measure(text);
     const sign = i % 2 === 0 ? 1 : -1;
     // 行が画面の横幅に収まる距離（回した分だけ見かけの幅は縮む）。縦は行数で決まる
     // 手前に回った端はカメラに近づくぶん大きく映るので、その奥行き（幅の半分 × sin）を足す
-    const tilt = (p.tilt * Math.PI) / 180;
+    const turn = path === "orbit" ? (p.sweep ?? 50) / 2 : p.tilt;
+    const tilt = (turn * Math.PI) / 180;
     const full = m.width * p.size;
     const w = full * Math.cos(tilt);
     const h = m.rows * p.size * p.lineHeight;
-    const fit = Math.max((w / 2) * 1.2 / halfH + (full / 2) * Math.sin(tilt), (h / 2) * 1.4 / Math.tan((p.fov * Math.PI) / 360));
+    const fit = Math.max((w / 2) * 1.2 / halfH + (full / 2) * Math.sin(tilt), (h / 2) * 1.4 / tanV);
     const dist = Math.max(p.distance, fit);
-    if (i > 0) z -= Math.max(p.spacing, dist + 3);
-    const at: V3 = [p.at[0] + (r() * 2 - 1) * p.spread[0], p.at[1] + (r() * 2 - 1) * p.spread[1], z];
+    let at: V3;
+    if (path === "fall") {
+      // 下へ並べる。止まっている間に次の行が画面に入らないよう、見える高さより離す
+      const drop = Math.max(p.spacing, dist * tanV * 2.4 + h);
+      if (i > 0) y -= Math.max(drop, prevDrop);
+      prevDrop = drop;
+      at = [p.at[0] + (r() * 2 - 1) * p.spread[0], y, p.at[2] + (r() * 2 - 1) * p.spread[1]];
+    } else {
+      if (i > 0) z -= Math.max(p.spacing, dist + 3);
+      at = [p.at[0] + (r() * 2 - 1) * p.spread[0], p.at[1] + (r() * 2 - 1) * p.spread[1], z];
+    }
     const next = lines[i + 1];
-    return {
+    const base = {
       text,
       at,
-      rot: [0, -sign * p.tilt, 0],
       from: Math.max(p.layerFrom, ln.arrive - p.inFrames),
       // カメラが次の行に着くまで残す（抜けはその直前に終わる）。最後の行は歌い終わりまで
       to: Math.min(p.layerTo, next ? next.arrive : ln.end),
       arrive: ln.arrive,
-      eye: [at[0] + sign * p.side, at[1], at[2] + dist],
       roll: sign * p.roll,
+    };
+    if (path === "orbit") {
+      // 文字は正面を向け、カメラが -sweep/2 から +sweep/2 まで回る（向きは行ごとに交互）
+      const half = (p.sweep ?? 50) / 2;
+      const a0 = -sign * half;
+      const a1 = sign * half;
+      const rad = (a0 * Math.PI) / 180;
+      return { ...base, rot: [0, 0, 0] as V3, eye: [at[0] + Math.sin(rad) * dist, at[1], at[2] + Math.cos(rad) * dist] as V3, dir: [0, 0, -1] as V3, orbit: { a0, a1, radius: dist } };
+    }
+    return {
+      ...base,
+      rot: [0, -sign * p.tilt, 0] as V3,
+      eye: [at[0] + sign * p.side, at[1], at[2] + dist] as V3,
+      dir: (path === "fall" ? [0, -1, 0] : [0, 0, -1]) as V3,
     };
   });
 }
 
-export type FollowKey = { frame: number; pos: V3; look: V3; roll: number; ease: string | undefined };
+/** orbit の行の周り、角度 a（度）のカメラ位置 */
+export function orbitPos(pl: LyricPlaced, a: number): V3 {
+  const o = pl.orbit!;
+  const rad = (a * Math.PI) / 180;
+  return [pl.at[0] + Math.sin(rad) * o.radius, pl.eye[1], pl.at[2] + Math.cos(rad) * o.radius];
+}
+
+export type FollowKey = { frame: number; pos: V3; look: V3; roll: number; ease: string | undefined; cut?: boolean };
+
+const add = (a: V3, b: V3, k = 1): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
 
 /**
- * カメラが行を追うキー。各行の歌い出し（arrive）に着き、次の行の travel 前まで少しずつ前へ進み、
- * そこから次の行へ飛ぶ。最初は1行目の手前（approach だけ後ろ）から近づく。
+ * カメラが行を追うキー。各行の歌い出し（arrive）に着き、次の行の travel 前まで少しずつ進み（orbit は回り込み）、
+ * そこから次の行へ飛ぶ。最初は1行目の手前（approach だけ戻った所）から近づく。
+ * cut: 飛ばずに切り替える。切り替える時刻は arrive - lead[i]（入りの頭）。
  */
 export function followKeys(
   placed: LyricPlaced[],
-  o: { travel: number; drift: number; approach: number; ease?: string; length: number },
+  o: { travel: number; drift: number; approach: number; ease?: string; length: number; cut?: boolean; lead?: number[] },
 ): FollowKey[] {
   const keys: FollowKey[] = [];
   const push = (k: FollowKey) => {
     const last = keys[keys.length - 1];
-    if (last && k.frame <= last.frame) return; // 間が詰まりすぎた区間は飛ばす（前のキーが優先）
+    // 間が詰まりすぎた区間は飛ばす（前のキーが優先）。同じ時刻は切り替えだけ
+    if (last && (k.frame < last.frame || (k.frame === last.frame && !k.cut))) return;
     keys.push(k);
   };
-  const ahead = (eye: V3, by: number): V3 => [eye[0], eye[1], eye[2] - by];
+  /** 行に止まっている間のキー（出発の時刻 depart まで）。orbit は途中に1つ足して弧に近づける */
+  const hold = (pl: LyricPlaced, since: number, depart: number) => {
+    if (pl.orbit) {
+      const mid = Math.round((since + depart) / 2);
+      if (mid > since && mid < depart) push({ frame: mid, pos: orbitPos(pl, (pl.orbit.a0 + pl.orbit.a1) / 2), look: pl.at, roll: pl.roll, ease: "linear" });
+      push({ frame: depart, pos: orbitPos(pl, pl.orbit.a1), look: pl.at, roll: pl.roll, ease: "linear" });
+    } else {
+      push({ frame: depart, pos: add(pl.eye, pl.dir, o.drift), look: pl.at, roll: pl.roll, ease: "linear" });
+    }
+  };
   const first = placed[0];
-  const start: V3 = [first.eye[0], first.eye[1], first.eye[2] + o.approach];
+  const start = add(first.eye, first.dir, -o.approach);
   push({ frame: 0, pos: start, look: first.at, roll: 0, ease: undefined });
   let prevArrive = 0;
-  let holdFrom: V3 = start;
   placed.forEach((pl, i) => {
-    const gap = pl.arrive - prevArrive;
-    const travel = Math.max(1, Math.min(o.travel, Math.floor(gap * 0.6)));
-    const depart = pl.arrive - travel;
+    const arrive = pl.arrive - (o.cut ? (o.lead?.[i] ?? 0) : 0);
+    const gap = arrive - prevArrive;
+    const travel = o.cut ? 0 : Math.max(1, Math.min(o.travel, Math.floor(gap * 0.6)));
+    const depart = arrive - travel;
     const prev = placed[i - 1];
-    // 出発まで、前の行（最初は手前の位置）を見たまま少し進む
-    push({ frame: depart, pos: ahead(holdFrom, i === 0 ? o.approach * 0.5 : o.drift), look: prev ? prev.at : first.at, roll: prev ? prev.roll : 0, ease: "linear" });
-    push({ frame: pl.arrive, pos: pl.eye, look: pl.at, roll: pl.roll, ease: o.ease });
-    prevArrive = pl.arrive;
-    holdFrom = pl.eye;
+    if (prev) hold(prev, prevArrive, depart);
+    else push({ frame: depart, pos: add(start, first.dir, o.approach * 0.5), look: first.at, roll: 0, ease: "linear" });
+    push({ frame: arrive, pos: pl.eye, look: pl.at, roll: pl.roll, ease: o.cut ? undefined : o.ease, cut: o.cut || undefined });
+    prevArrive = arrive;
   });
-  const last = placed[placed.length - 1];
-  push({ frame: o.length, pos: ahead(last.eye, o.drift), look: last.at, roll: last.roll, ease: "linear" });
+  hold(placed[placed.length - 1], prevArrive, o.length);
   return keys;
 }

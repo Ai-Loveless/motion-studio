@@ -84,6 +84,7 @@ export type PlanItem3D = { id: string; from: number; to: number; opacity: number
     }
   | { kind: "points"; count: number; box: V3; at: V3; size: number; color: string; driftPerFrame: V3 }
   | { kind: "grid"; at: V3; rot: V3; size: [number, number]; step: number; color: string; driftPerFrame: number }
+  | { kind: "rain"; count: number; box: V3; at: V3; length: number; fallPerFrame: number; slant: number; color: string }
 );
 export type PlanCamKey = { frame: number; pos: V3; look: V3; roll: number; fov: number; bezier: Bezier; cut: boolean };
 export type PlanScene3D = {
@@ -499,6 +500,7 @@ export function compile(
           return a.by === "char" ? { ...base, by: "char", staggerFrames: (a.stagger !== undefined ? sec(a.stagger) : 0.04) * fps } : base;
         };
         const placedLyrics: Record<string, LyricPlaced[]> = {};
+        const leadLyrics: Record<string, number[]> = {}; // 行ごとの入りの長さ（cut で切り替える時刻に使う）
         const items: PlanItem3D[] = l.items.flatMap((it): PlanItem3D[] => {
           const ifrom = it.start !== undefined ? frame(it.start) : from;
           const ito = it.end !== undefined ? frame(it.end) : to;
@@ -544,26 +546,36 @@ export function compile(
                 distance: fl?.distance ?? 7,
                 side: fl?.side ?? 0,
                 roll: fl?.roll ?? 0,
+                path: fl?.path ?? "dive",
+                sweep: fl?.sweep ?? 50,
                 inFrames: 0, // 文字ごとの数は行で違うので下で足す
                 layerFrom: ifrom - from,
                 layerTo: ito - from,
               });
               placedLyrics[it.id] = placed;
-              return placed.map((pl, i) => {
+              const starts = placed.map((pl) => {
                 const glyphs = Array.from(pl.text).filter((c) => c.trim()).length;
                 const inTotal = inA.frames + (inA.by === "char" ? Math.round((inA.staggerFrames ?? 0) * (glyphs - 1)) : 0);
-                let lineFrom = Math.max(ifrom - from, pl.arrive - inTotal);
-                if (fl) {
+                return Math.max(ifrom - from, pl.arrive - inTotal);
+              });
+              leadLyrics[it.id] = placed.map((pl, i) => pl.arrive - starts[i]);
+              return placed.map((pl, i) => {
+                let lineFrom = starts[i];
+                let lineTo = pl.to;
+                if (fl?.cut) {
+                  // 切り替えでは、次の行へ切り替える瞬間（次の行の入りの頭）までに抜け終わる
+                  if (i + 1 < placed.length) lineTo = Math.min(lineTo, starts[i + 1]);
+                } else if (fl) {
                   // カメラが前の行にいる間は出さない（飛び立ってから入る）。間隔の詰め方は followKeys と同じ
                   const gap = pl.arrive - (i > 0 ? placed[i - 1].arrive : 0);
                   const travel = Math.max(1, Math.min(Math.max(1, frame(fl.travel)), Math.floor(gap * 0.6)));
                   lineFrom = Math.max(lineFrom, pl.arrive - travel);
                 }
-                if (lineFrom >= pl.to) throw new SpecError(`${where} layer "${l.id}" の "${it.id}": ${i + 1} 行目の表示区間が 0 以下です`);
+                if (lineFrom >= lineTo) throw new SpecError(`${where} layer "${l.id}" の "${it.id}": ${i + 1} 行目の表示区間が 0 以下です`);
                 return {
                   id: `${it.id}-${i + 1}`,
                   from: lineFrom,
-                  to: pl.to,
+                  to: lineTo,
                   opacity: it.opacity,
                   kind: "text" as const,
                   text: pl.text,
@@ -606,6 +618,8 @@ export function compile(
               return [{ ...head, kind: "points", count: it.count, box: it.box, at: it.at, size: it.size, color: color(it.color, "#ffffff"), driftPerFrame: it.drift.map((v) => v / fps) as V3 }];
             case "grid":
               return [{ ...head, kind: "grid", at: it.at, rot: it.rot, size: it.size, step: it.step, color: color(it.color, "#ffffff"), driftPerFrame: it.drift / fps }];
+            case "rain":
+              return [{ ...head, kind: "rain", count: it.count, box: it.box, at: it.at, length: it.length, fallPerFrame: it.speed / fps, slant: it.slant, color: color(it.color, "#ffffff") }];
           }
         });
         if (new Set(items.map((i) => i.id)).size !== items.length) throw new SpecError(`${where} layer "${l.id}": items の id が重複しています`);
@@ -620,9 +634,9 @@ export function compile(
           if (cam.keys.length) throw new SpecError(`${where} layer "${l.id}": camera.follow と camera.keys は一緒に使えません`);
           const placed = placedLyrics[fl.item];
           if (!placed) throw new SpecError(`${where} layer "${l.id}": camera.follow.item "${fl.item}" は kind: "lyrics" の items にありません`);
-          const fk = followKeys(placed, { travel: Math.max(1, frame(fl.travel)), drift: fl.drift, approach: fl.approach, ease: fl.ease, length: to - from });
+          const fk = followKeys(placed, { travel: Math.max(1, frame(fl.travel)), drift: fl.drift, approach: fl.approach, ease: fl.ease, length: to - from, cut: fl.cut, lead: leadLyrics[fl.item] });
           // 生成したキーは秒に戻して、手書きのキーと同じ経路で処理する
-          keySource = fk.map((k) => ({ t: (k.frame + from) / fps, pos: k.pos, look: k.look, roll: k.roll, fov: undefined, ease: k.ease, cut: false }));
+          keySource = fk.map((k) => ({ t: (k.frame + from) / fps, pos: k.pos, look: k.look, roll: k.roll, fov: undefined, ease: k.ease, cut: k.cut ?? false }));
           if (fl.shake > 0) followShake = placed.map((pl) => ({ frame: pl.arrive, frames: f(0.35), amp: fl.shake, freq: 18 }));
         }
         const keys: PlanCamKey[] = (keySource.length ? keySource : [{ t: 0 as Time, pos: [0, 0, 10] as V3, look: [0, 0, 0] as V3, roll: 0, fov: undefined, ease: undefined, cut: false }]).map((k) => ({
