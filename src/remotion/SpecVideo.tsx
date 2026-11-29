@@ -6,7 +6,6 @@ import {
   cancelRender,
   continueRender,
   delayRender,
-  Easing,
   Img,
   OffthreadVideo,
   Sequence,
@@ -15,6 +14,13 @@ import {
 } from "remotion";
 import type { PlanAnim, PlanAudio, PlanLayer, PlanScene, PlanTextStyle, RenderPlan } from "../spec/plan";
 import { Screen } from "./Screen";
+import { Scene3D } from "./Scene3D";
+import { animStyle, isTextLevel, merge, presetStyle, progress, pulseStyle, trackExtra } from "./motion";
+
+export { animStyle, merge };
+
+/** 文字の側で描く入り・抜け（1文字ずつ、行の切り抜き、字間）。frame は表示区間の先頭基準 */
+type TextMotion = { frame: number; length: number; in: PlanAnim; out: PlanAnim };
 
 const FontsReady = createContext(false);
 
@@ -115,42 +121,20 @@ function useFonts(plan: RenderPlan) {
   return ready;
 }
 
-/** 入り・出のアニメーションを CSS に変換する。 */
-export function animStyle(frame: number, length: number, a: PlanAnim, dir: "in" | "out"): React.CSSProperties {
-  if (a.preset === "none" || a.frames <= 0) return {};
-  const t = dir === "in" ? frame / a.frames : (length - frame) / a.frames;
-  if (t >= 1) return {};
-  const p = Easing.bezier(...a.bezier)(Math.max(0, t));
-  switch (a.preset) {
-    case "fade":
-      return { opacity: p };
-    case "rise":
-      return { opacity: p, transform: `translateY(${(1 - p) * 6}%)` };
-    case "drop":
-      return { opacity: p, transform: `translateY(${-(1 - p) * 6}%)` };
-    case "scale":
-      return { opacity: p, transform: `scale(${0.92 + 0.08 * p})` };
-    case "blur":
-      return { opacity: p, filter: `blur(${(1 - p) * 12}px)` };
-    case "wipe-left":
-      return { clipPath: `inset(0 ${(1 - p) * 100}% 0 0)` };
-    case "wipe-right":
-      return { clipPath: `inset(0 0 0 ${(1 - p) * 100}%)` };
-  }
+/** 枠全体に掛ける入り・抜け。文字の側で描く分（isTextLevel）は text のときだけ除く */
+function boxAnim(frame: number, length: number, a: { in: PlanAnim; out: PlanAnim }, text: boolean): React.CSSProperties {
+  return merge(
+    text && isTextLevel(a.in) ? {} : animStyle(frame, length, a.in, "in"),
+    text && isTextLevel(a.out) ? {} : animStyle(frame, length, a.out, "out"),
+  );
 }
-
-export const merge = (a: React.CSSProperties, b: React.CSSProperties): React.CSSProperties => ({
-  ...a,
-  ...b,
-  opacity: (a.opacity === undefined ? 1 : Number(a.opacity)) * (b.opacity === undefined ? 1 : Number(b.opacity)),
-  transform: [a.transform, b.transform].filter(Boolean).join(" ") || undefined,
-  filter: [a.filter, b.filter].filter(Boolean).join(" ") || undefined,
-});
 
 const LayerView: React.FC<{ layer: PlanLayer; plan: RenderPlan }> = ({ layer, plan }) => {
   const frame = useCurrentFrame();
+  const fontsReady = useContext(FontsReady);
   const length = layer.to - layer.from;
-  const anim = merge(animStyle(frame, length, layer.in, "in"), animStyle(frame, length, layer.out, "out"));
+  // lyrics の入り・抜けは行ごとに掛ける（renderContent 側）
+  const anim = merge(layer.type === "lyrics" ? {} : boxAnim(frame, length, layer, layer.type === "text"), pulseStyle(layer.pulse, frame));
   const { x, y, w, h } = layer.box;
   const style: React.CSSProperties = {
     position: "absolute",
@@ -161,13 +145,15 @@ const LayerView: React.FC<{ layer: PlanLayer; plan: RenderPlan }> = ({ layer, pl
     ...anim,
     opacity: layer.opacity * (anim.opacity === undefined ? 1 : Number(anim.opacity)),
   };
-  return <div style={style}>{renderContent(layer, plan, frame)}</div>;
+  return <div style={style}>{renderContent(layer, plan, frame, fontsReady)}</div>;
 };
 
 const fill = (fit: string): React.CSSProperties => ({ width: "100%", height: "100%", objectFit: fit as React.CSSProperties["objectFit"] });
 
-function renderContent(layer: PlanLayer, plan: RenderPlan, frame: number): React.ReactNode {
+function renderContent(layer: PlanLayer, plan: RenderPlan, frame: number, fontsReady: boolean): React.ReactNode {
   switch (layer.type) {
+    case "scene3d":
+      return <Scene3D layer={layer} frame={frame} fontsReady={fontsReady} />;
     case "solid":
       return <AbsoluteFill style={{ backgroundColor: layer.color }} />;
     case "image":
@@ -181,15 +167,32 @@ function renderContent(layer: PlanLayer, plan: RenderPlan, frame: number): React
     case "screen":
       return <Screen layer={layer} frame={frame} />;
     case "text":
-      return <TextBlock text={layer.text} style={layer.style} align={layer.align} valign={layer.valign} plan={plan} />;
+      return (
+        <TextBlock
+          text={layer.text}
+          style={layer.style}
+          align={layer.align}
+          valign={layer.valign}
+          plan={plan}
+          motion={{ frame, length: layer.to - layer.from, in: layer.in, out: layer.out }}
+        />
+      );
     case "lyrics": {
       const line = layer.lines.find((l) => frame >= l.from && frame < l.to);
       if (!line) return null;
       const lf = frame - line.from;
-      const a = merge(animStyle(lf, line.to - line.from, layer.in, "in"), animStyle(lf, line.to - line.from, layer.out, "out"));
+      const len = line.to - line.from;
+      const a = boxAnim(lf, len, layer, true);
       return (
         <div style={{ ...a, width: "100%", height: "100%", position: "absolute" }}>
-          <TextBlock text={line.text} style={layer.style} align={layer.align} valign={layer.valign} plan={plan} />
+          <TextBlock
+            text={line.text}
+            style={layer.style}
+            align={layer.align}
+            valign={layer.valign}
+            plan={plan}
+            motion={{ frame: lf, length: len, in: layer.in, out: layer.out }}
+          />
         </div>
       );
     }
@@ -208,10 +211,12 @@ function useFitScale(text: string, style: PlanTextStyle, pad: number) {
     if (!ready || !probe.current) return;
     const host = probe.current.parentElement!;
     const available = host.clientWidth - pad * 2;
+    // 祖先に scale が掛かっている最中（scale / pop の入りなど）でも、掛かっていないときと同じ幅を得る
+    const zoom = host.offsetWidth > 0 ? host.getBoundingClientRect().width / host.offsetWidth || 1 : 1;
     let widest = 0;
     for (const line of text.split("\n")) {
       probe.current.textContent = line;
-      widest = Math.max(widest, probe.current.getBoundingClientRect().width);
+      widest = Math.max(widest, probe.current.getBoundingClientRect().width / zoom);
     }
     setScale(widest > available && widest > 0 ? Math.floor((available / widest) * 1000) / 1000 : 1);
   }, [ready, text, style, pad]);
@@ -235,15 +240,23 @@ function useFitScale(text: string, style: PlanTextStyle, pad: number) {
   return { scale, probeEl };
 }
 
-export const TextBlock: React.FC<{ text: string; style: PlanTextStyle; align: string; valign: string; plan: RenderPlan }> = ({
-  text,
-  style,
-  align,
-  valign,
-  plan,
-}) => {
+/** 見た目の1文字（結合文字・絵文字をまとめる）に分ける。 */
+function graphemes(line: string): string[] {
+  const Seg = (Intl as { Segmenter?: typeof Intl.Segmenter }).Segmenter;
+  return Seg ? Array.from(new Seg("ja", { granularity: "grapheme" }).segment(line), (s) => s.segment) : Array.from(line);
+}
+
+export const TextBlock: React.FC<{
+  text: string;
+  style: PlanTextStyle;
+  align: string;
+  valign: string;
+  plan: RenderPlan;
+  motion?: TextMotion;
+}> = ({ text, style, align, valign, plan, motion }) => {
   const pad = Math.round(plan.safeArea * Math.min(plan.output.width, plan.output.height));
   const { scale, probeEl } = useFitScale(text, style, pad);
+  const textLevel = motion && (isTextLevel(motion.in) || isTextLevel(motion.out)) ? motion : null;
   return (
     <AbsoluteFill
       style={{
@@ -269,10 +282,61 @@ export const TextBlock: React.FC<{ text: string; style: PlanTextStyle; align: st
           fontFeatureSettings: '"palt"',
         }}
       >
-        {text}
+        {textLevel ? <MovingLines text={text} tracking={style.tracking} motion={textLevel} /> : text}
       </div>
       {probeEl}
     </AbsoluteFill>
   );
 };
 
+/**
+ * 文字の側で描く入り・抜け。行は明示改行で分け、折り返さない（幅は useFitScale が合わせている）。
+ * 1文字ずつのときは空白を数えずに順番を振り、入りも抜けも先頭の文字から順に動かす。
+ */
+const MovingLines: React.FC<{ text: string; tracking: number; motion: TextMotion }> = ({ text, tracking, motion }) => {
+  const { frame, length } = motion;
+  const lines = text.split("\n").map(graphemes);
+  const total = lines.reduce((n, l) => n + l.filter((g) => g.trim()).length, 0);
+  const dirs = (["in", "out"] as const).map((dir) => ({ dir, a: motion[dir], on: isTextLevel(motion[dir]) }));
+  // 行全体に掛ける分（1文字ずつでない track / mask）
+  const lineStyle = dirs.reduce<React.CSSProperties>(
+    (acc, d) => (d.on && d.a.by !== "char" ? merge(acc, presetStyle(d.a, progress(frame, length, d.a, d.dir), "glyph")) : acc),
+    {},
+  );
+  const extra = dirs.reduce((n, d) => (d.on ? n + trackExtra(d.a, progress(frame, length, d.a, d.dir)) : n), 0);
+  const perChar = dirs.filter((d) => d.on && d.a.by === "char");
+  const delayOf = (d: (typeof dirs)[number], i: number) => (d.dir === "in" ? i : total - 1 - i) * (d.a.staggerFrames ?? 0);
+  const glyphStyle = (i: number) =>
+    perChar.reduce<React.CSSProperties>((acc, d) => merge(acc, presetStyle(d.a, progress(frame, length, d.a, d.dir, delayOf(d, i)), "glyph")), {});
+  // 切り抜きは動いている間だけ（止まった後に文字の端を欠かさない）
+  const masked = (first: number, count: number) =>
+    dirs.some((d) => {
+      if (!d.on || !d.a.preset.startsWith("mask-")) return false;
+      if (d.a.by !== "char") return progress(frame, length, d.a, d.dir) < 1;
+      const slowest = d.dir === "in" ? first + count - 1 : first; // その行で最後まで動いている文字
+      return progress(frame, length, d.a, d.dir, delayOf(d, slowest)) < 1;
+    });
+  let next = 0;
+  return (
+    <>
+      {lines.map((gs, li) => {
+        const first = next;
+        const count = gs.filter((g) => g.trim()).length;
+        next += count;
+        let k = first;
+        const body = perChar.length
+          ? gs.map((g, gi) => (
+              <span key={gi} style={{ display: "inline-block", whiteSpace: "pre", ...(g.trim() ? glyphStyle(k++) : {}) }}>
+                {g}
+              </span>
+            ))
+          : gs.join("");
+        return (
+          <div key={li} style={{ whiteSpace: "pre", letterSpacing: `${tracking + extra}em`, overflow: masked(first, Math.max(1, count)) ? "hidden" : undefined }}>
+            <span style={{ display: "inline-block", ...lineStyle }}>{gs.length ? body : "\u00a0"}</span>
+          </div>
+        );
+      })}
+    </>
+  );
+};

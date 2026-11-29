@@ -20,11 +20,50 @@ export const Box = z
 
 export const Anim = z
   .object({
-    preset: z.enum(["none", "fade", "rise", "drop", "scale", "wipe-left", "wipe-right", "blur"]),
-    dur: Time.optional(),
+    /**
+     * 型の名前。track / mask-up / mask-down は文字（text / lyrics）専用。
+     * slide-left は左へ動いて止まる（右から入る）、slide-right はその逆。pop は行き過ぎて戻る（ease は使わない）。
+     */
+    preset: z.enum([
+      "none",
+      "fade",
+      "rise",
+      "drop",
+      "scale",
+      "wipe-left",
+      "wipe-right",
+      "blur",
+      "pop",
+      "slide-left",
+      "slide-right",
+      "flicker",
+      "track",
+      "mask-up",
+      "mask-down",
+    ]),
+    dur: Time.optional(), // by: "char" のときは1文字あたりの長さ
     ease: z.string().optional(), // brand.motion.easing のキー
+    /** "char" で1文字ずつ順に動かす（text / lyrics 専用）。既定は枠全体 */
+    by: z.enum(["block", "char"]).optional(),
+    /** 1文字ごとのずれ（by: "char" のとき。既定 0.04 秒） */
+    stagger: Time.optional(),
   })
   .strict();
+
+/**
+ * 拍に合わせた脈動。拍の瞬間に最大になり、decay（拍の間隔に対する比）の間に元へ戻る。timing.bpm が必要。
+ * scale は拡大量（0.04 = 4% 大きく）、opacity は拍の瞬間に下げる不透明度の割合（暗幕に使うと映像が拍で明るくなる）。
+ */
+export const Pulse = z
+  .object({
+    scale: z.number().min(0).max(0.5).default(0),
+    opacity: z.number().min(0).max(1).default(0),
+    every: z.number().positive().default(1), // 何拍ごとか（0.5 = 裏拍も、4 = 小節の頭だけ）
+    offset: z.number().min(0).default(0), // 最初に打つ拍（拍0 からの拍数）
+    decay: z.number().positive().max(1).default(0.6),
+  })
+  .strict()
+  .refine((p) => p.scale > 0 || p.opacity > 0, { message: "pulse には scale か opacity のどちらかが必要です" });
 
 const LayerBase = {
   id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
@@ -34,6 +73,7 @@ const LayerBase = {
   opacity: z.number().min(0).max(1).optional(),
   in: Anim.optional(),
   out: Anim.optional(),
+  pulse: Pulse.optional(),
 };
 
 const Fit = z.enum(["cover", "contain", "fill"]);
@@ -62,7 +102,181 @@ const Callout = z
   })
   .strict();
 
+// ---- scene3d（three.js の 3D 空間） ----------------------------------------
+// 座標は右手系・Y 上。単位は任意（既定のカメラは z=10 から原点を見る。文字の size 1 = 行の高さ 1）。
+
+const Vec3 = z.tuple([z.number(), z.number(), z.number()]);
+
+/** 3D の入り・抜け。by: "char" で1文字ずつ。 */
+export const Anim3D = z
+  .object({
+    /**
+     * fly: 奥（-z）から飛んでくる／カメラの後ろへ飛び去る。slam: カメラ側から叩きつける（行き過ぎて戻る）。
+     * drop: 上から落ちる。spin: 縦軸で回りながら。shatter: 破片から組み上がる／砕け散る。fade: 不透明度だけ。
+     */
+    preset: z.enum(["none", "fade", "fly", "slam", "drop", "spin", "shatter"]),
+    dur: Time.optional(),
+    ease: z.string().optional(),
+    by: z.enum(["block", "char"]).optional(),
+    stagger: Time.optional(),
+    /** 動きの大きさの倍率（fly の距離、shatter の飛び散り） */
+    amount: z.number().positive().default(1),
+  })
+  .strict();
+
+const Item3DBase = {
+  id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+  start: Time.optional(), // レイヤーと同じく親（全体 or シーン）基準
+  end: Time.optional(),
+  opacity: z.number().min(0).max(1).default(1),
+};
+
+export const Item3D = z.discriminatedUnion("kind", [
+  z
+    .object({
+      ...Item3DBase,
+      kind: z.literal("text"),
+      text: z.string().min(1),
+      style: z.string().default("display"), // brand.type のキー（書体・太さ・色・字間を使う。大きさは size）
+      color: Color.optional(),
+      at: Vec3.default([0, 0, 0]), // 文字列の中心
+      rot: Vec3.default([0, 0, 0]), // 度（x, y, z の順に回す）
+      size: z.number().positive().default(1), // 1行の高さ
+      depth: z.number().min(0).default(0), // 厚み（0 で板。奥へ重ねて立体に見せる）
+      in: Anim3D.optional(),
+      out: Anim3D.optional(),
+      pulse: Pulse.optional(), // 拍の脈動（scale / opacity）
+    })
+    .strict(),
+  z
+    .object({
+      ...Item3DBase,
+      kind: z.literal("points"), // 空間に散らした点（カメラが動くと奥行きが見える）
+      count: z.number().int().positive().max(20000).default(1500),
+      box: Vec3.default([40, 24, 80]), // 散らす範囲（中心は at）
+      at: Vec3.default([0, 0, -20]),
+      size: z.number().positive().default(0.06),
+      color: Color.optional(),
+      /** 1秒あたりの流れ（範囲の端で反対側へ戻る。カメラへ向かう流れは [0, 0, 20] など） */
+      drift: Vec3.default([0, 0, 0]),
+    })
+    .strict(),
+  z
+    .object({
+      ...Item3DBase,
+      /**
+       * 歌詞。行ごとに文字を奥へ並べ、歌い出しの時刻に入り終わるよう出す。
+       * camera.follow でこの id を指すと、カメラが各行の歌い出しに着くよう飛んでいく。
+       */
+      kind: z.literal("lyrics"),
+      lines: z.array(z.object({ t: Time, text: z.string().min(1) }).strict()).default([]), // t は親（全体 or シーン）基準
+      /** 時刻付き歌詞ファイル（LRC）。[間奏] のような [] だけの行は、前の行の終わりとして使う */
+      lrc: z.string().optional(),
+      /** 曲の何秒を親の 0 秒とするか（音を曲の途中から切り出したとき）。既定は song の区間の頭、無ければ 0 */
+      lrcStart: z.number().min(0).optional(),
+      style: z.string().default("display"),
+      color: Color.optional(),
+      at: Vec3.default([0, 0, 0]), // 1行目の位置
+      size: z.number().positive().default(1.2),
+      depth: z.number().min(0).default(0.3),
+      spacing: z.number().positive().default(16), // 行と行の奥行きの間隔（カメラの距離より短いと、自動で広げる）
+      spread: z.tuple([z.number().min(0), z.number().min(0)]).default([2.5, 1.2]), // 左右・上下のばらつき
+      tilt: z.number().min(0).max(80).default(18), // 行ごとに左右交互に向ける角度（度）
+      maxChars: z.number().positive().default(11), // 1行の幅の上限（和文の文字数）。超えたら折り返す
+      in: Anim3D.optional(), // 既定は fade 0.35 秒
+      out: Anim3D.optional(),
+      pulse: Pulse.optional(),
+    })
+    .strict(),
+  z
+    .object({
+      ...Item3DBase,
+      kind: z.literal("rain"), // 降る線（雨）。範囲の下端まで落ちたら上へ戻る
+      count: z.number().int().positive().max(20000).default(1200),
+      box: Vec3.default([40, 30, 60]), // 降らす範囲（中心は at）
+      at: Vec3.default([0, 0, -20]),
+      length: z.number().positive().default(0.8), // 1本の長さ
+      speed: z.number().positive().default(18), // 1秒あたりに落ちる量
+      slant: z.number().default(0), // 斜め（落ちる 1 あたりの横の動き。正で右へ流れる）
+      color: Color.optional(),
+    })
+    .strict(),
+  z
+    .object({
+      ...Item3DBase,
+      kind: z.literal("grid"), // 床や天井の格子
+      at: Vec3.default([0, -3, -20]),
+      rot: Vec3.default([0, 0, 0]),
+      size: z.tuple([z.number().positive(), z.number().positive()]).default([80, 120]), // 幅, 奥行き
+      step: z.number().positive().default(2),
+      color: Color.optional(),
+      drift: z.number().default(0), // 1秒あたり奥行き方向に流す量（走っている感じ）
+    })
+    .strict(),
+]);
+
+/** カメラのキー。cut: true ならその時刻に切り替える（前のキーからの補間をしない）。 */
+const CameraKey3D = z
+  .object({
+    t: Time,
+    pos: Vec3,
+    look: Vec3.default([0, 0, 0]),
+    roll: z.number().default(0), // 度
+    fov: z.number().min(5).max(140).optional(),
+    ease: z.string().optional(),
+    cut: z.boolean().default(false),
+  })
+  .strict();
+
+export const Camera3D = z
+  .object({
+    fov: z.number().min(5).max(140).default(40), // 縦の画角（度）
+    keys: z.array(CameraKey3D).default([]), // 空なら [0, 0, 10] から原点を見る
+    /** 歌詞（kind: "lyrics"）を追う。keys とは一緒に使えない */
+    follow: z
+      .object({
+        item: z.string(), // lyrics の id
+        distance: z.number().positive().default(7), // 行との最短距離（長い行は収まるまで離れる）
+        travel: Time.default(0.45), // 次の行へ飛ぶ時間（行の間が短いときは縮む）
+        ease: z.string().optional(), // 飛ぶときのイージング（brand のキー）
+        side: z.number().default(0.8), // 行の正面から横へずらす量（左右交互）
+        roll: z.number().default(5), // 傾き（左右交互、度）
+        drift: z.number().min(0).default(0.8), // 止まっている間に前へ進む量
+        approach: z.number().min(0).default(10), // 最初の行へ近づき始める位置（1行目からの距離の上乗せ）
+        shake: z.number().min(0).default(0), // 着いた瞬間の揺れ（0 で揺らさない）
+        /**
+         * 行の並べ方とカメラの進み方。dive: 奥へ並べて前へ飛び込む。fall: 下へ並べて落ちていく。
+         * orbit: 奥へ並べ、止まっている間に行の周りを sweep 度回り込む
+         */
+        path: z.enum(["dive", "fall", "orbit"]).default("dive"),
+        sweep: z.number().min(0).max(120).default(50), // orbit で回り込む角度（度）
+        /** 飛ばずに切り替える。行の入りが歌い出しで終わるよう、入りの頭で次の行へ切り替える */
+        cut: z.boolean().default(false),
+      })
+      .strict()
+      .optional(),
+    /** 衝撃の揺れ。t から dur の間、amp（ワールド単位）で揺れて収まる */
+    shake: z.array(z.object({ t: Time, amp: z.number().positive().default(0.3), dur: Time.default(0.4), freq: z.number().positive().default(18) }).strict()).default([]),
+    /** 拍ごとにカメラを前へ押す（push はワールド単位。拍の瞬間に最大、decay で戻る） */
+    pulse: z
+      .object({ push: z.number(), every: z.number().positive().default(1), offset: z.number().min(0).default(0), decay: z.number().positive().max(1).default(0.6) })
+      .strict()
+      .optional(),
+  })
+  .strict();
+
 export const Layer = z.discriminatedUnion("type", [
+  z
+    .object({
+      ...LayerBase,
+      type: z.literal("scene3d"),
+      camera: Camera3D.default({ fov: 40, keys: [], shake: [] }),
+      items: z.array(Item3D).min(1),
+      seed: z.number().int().default(1), // 点の配置・破片の飛び方・揺れを決める
+      /** 遠くを薄くする距離 [始まり, 完全に消える]。省略時は薄くしない */
+      fade: z.tuple([z.number().min(0), z.number().positive()]).optional(),
+    })
+    .strict(),
   z.object({ ...LayerBase, type: z.literal("solid"), color: Color }).strict(),
   z.object({ ...LayerBase, type: z.literal("image"), src: z.string(), fit: Fit.default("cover") }).strict(),
   z

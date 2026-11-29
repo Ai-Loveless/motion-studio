@@ -1,0 +1,139 @@
+{
+ "$schema": "../schema/scene-spec.schema.json",
+ "version": 1,
+ "id": "beat-hit",
+ "brand": "ab-loveless",
+ "timing": {
+  "duration": 6,
+  "fps": 30,
+  "bpm": 120
+ },
+ "outputs": [
+  "9x16",
+  "16x9"
+ ],
+ "layers": [
+  {
+   "id": "bg",
+   "type": "solid",
+   "color": "$night"
+  },
+  {
+   "id": "dim",
+   "type": "solid",
+   "color": "$black",
+   "opacity": 0.7,
+   "end": {
+    "bar": 1
+   },
+   "pulse": {
+    "opacity": 0.35
+   }
+  },
+  {
+   "id": "build",
+   "type": "text",
+   "text": "NEW SINGLE",
+   "style": "label",
+   "box": {
+    "x": 0,
+    "y": 0.44,
+    "w": 1,
+    "h": 0.12
+   },
+   "end": {
+    "bar": 1
+   },
+   "in": {
+    "preset": "track",
+    "dur": {
+     "beat": 2
+    }
+   },
+   "out": {
+    "preset": "none"
+   }
+  },
+  {
+   "id": "flash",
+   "type": "solid",
+   "color": "$white",
+   "opacity": 0.5,
+   "start": {
+    "bar": 1
+   },
+   "end": {
+    "beat": 5
+   },
+   "out": {
+    "preset": "fade",
+    "dur": {
+     "beat": 1
+    },
+    "ease": "exit"
+   }
+  },
+  {
+   "id": "title",
+   "type": "text",
+   "text": "ゼツヤク",
+   "style": "display",
+   "box": {
+    "x": 0,
+    "y": 0.32,
+    "w": 1,
+    "h": 0.28
+   },
+   "start": {
+    "bar": 1
+   },
+   "in": {
+    "preset": "pop",
+    "dur": {
+     "beat": 1
+    },
+    "by": "char",
+    "stagger": 0.05
+   },
+   "out": {
+    "preset": "mask-down",
+    "dur": {
+     "beat": 1
+    },
+    "ease": "exit"
+   },
+   "pulse": {
+    "scale": 0.035,
+    "every": 1
+   }
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "text": "NOW STREAMING",
+   "style": "label",
+   "box": {
+    "x": 0,
+    "y": 0.6,
+    "w": 1,
+    "h": 0.1
+   },
+   "start": {
+    "bar": 2
+   },
+   "in": {
+    "preset": "mask-up",
+    "dur": {
+     "beat": 1
+    }
+   },
+   "out": {
+    "preset": "fade",
+    "dur": {
+     "beat": 1
+    },
+    "ease": "exit"
+   }
+  }
+ ]
+}

@@ -191,7 +191,14 @@
                 "scale",
                 "wipe-left",
                 "wipe-right",
-                "blur"
+                "blur",
+                "pop",
+                "slide-left",
+                "slide-right",
+                "flicker",
+                "track",
+                "mask-up",
+                "mask-down"
               ]
             },
             "dur": {
@@ -230,6 +237,47 @@
             },
             "ease": {
               "type": "string"
+            },
+            "by": {
+              "type": "string",
+              "enum": [
+                "block",
+                "char"
+              ]
+            },
+            "stagger": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "beat": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "beat"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "bar": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "bar"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
             }
           },
           "required": [
@@ -250,7 +298,14 @@
                 "scale",
                 "wipe-left",
                 "wipe-right",
-                "blur"
+                "blur",
+                "pop",
+                "slide-left",
+                "slide-right",
+                "flicker",
+                "track",
+                "mask-up",
+                "mask-down"
               ]
             },
             "dur": {
@@ -289,6 +344,47 @@
             },
             "ease": {
               "type": "string"
+            },
+            "by": {
+              "type": "string",
+              "enum": [
+                "block",
+                "char"
+              ]
+            },
+            "stagger": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "beat": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "beat"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "bar": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "bar"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
             }
           },
           "required": [

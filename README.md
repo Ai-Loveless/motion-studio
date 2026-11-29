@@ -37,11 +37,71 @@ ms render motion/teaser.spec.json                          # 全 output × 全 v
 - **時刻**: 秒の数値、`{ "beat": n }`、`{ "bar": n }`。拍は `timing.bpm` か `song` から
 - **song**: ab-Loveless の `song_manifest.json` を指すと、音源（既定は配信用 `distribution_export`）・BPM・区間（`ed_segment` 等）を自動解決し、SHA-256 を照合する
 - **色**: `"#rrggbb"` か brand トークン `"$night"`
-- **layers**（描画順）: `solid` / `image` / `video` / `text` / `lyrics` / `plate`（Blender）
+- **layers**（描画順）: `solid` / `image` / `video` / `text` / `lyrics` / `scene3d`（3D 空間）/ `plate`（Blender）
 - **box**: 正規化矩形 0..1（mv-previs-tool の `NormalizedRect` と同じ規約）
-- **in / out**: `fade` `rise` `drop` `scale` `blur` `wipe-left` `wipe-right`。イージングは brand トークン
+- **in / out**: 下の「動きの型」を参照。イージングは brand トークン
+- **pulse**: 拍に合わせた脈動（どのレイヤーにも付けられる。`timing.bpm` が必要）
 - **outputs**: `"9x16"` `"16x9"` `"1x1"` `"4x5"` か `{id,width,height,codec}`。文字サイズは短辺比なので、同じ spec で全比率を出せる。枠からはみ出す行は自動で縮小
 - **variants**: `${name}` を差し替えて量産（歌い手ごとのカード等）
+
+## 動きの型（in / out / pulse）
+
+見本は [examples/motion-patterns.spec.json](examples/motion-patterns.spec.json)（全部の型を1画面に並べたもの）と [examples/beat-hit.spec.json](examples/beat-hit.spec.json)（拍と山場の組み合わせ）。`ms still <spec> --at 0.8` で途中の形を見られます。計算は [src/remotion/motion.ts](src/remotion/motion.ts)。
+
+| 型 | 動き | 使えるレイヤー |
+|---|---|---|
+| `fade` | 不透明度だけ | すべて |
+| `rise` / `drop` | 下から／上から少し動いて止まる | すべて |
+| `slide-left` / `slide-right` | 右から左へ／左から右へ動いて止まる | すべて |
+| `scale` | 少し小さい状態から等倍へ | すべて |
+| `pop` | 小さい状態から行き過ぎて戻る（`ease` は使わない） | すべて |
+| `blur` | ぼけた状態から | すべて |
+| `wipe-left` / `wipe-right` | 左から／右から現れる | すべて |
+| `flicker` | 明滅して点く | すべて |
+| `track` | 字間が広い状態から詰まる | text / lyrics |
+| `mask-up` / `mask-down` | 行の枠で切り抜き、下から／上からせり出す | text / lyrics |
+
+- **1文字ずつ**: `"in": { "preset": "rise", "by": "char", "stagger": 0.05 }`（text / lyrics）。`dur` は1文字あたりの長さ、`stagger` は1文字ごとのずれ（既定 0.04 秒。拍でも書ける）。入りも抜けも先頭の文字から動く。空白は数えない
+- **out** は in の逆再生（同じ型で、終わりへ向かって消える）
+- **拍の脈動**: `"pulse": { "scale": 0.035 }` で拍ごとに 3.5% 大きくなって戻る。`"pulse": { "opacity": 0.35 }` を暗幕（黒の `solid`）に付けると、拍の瞬間だけ下の映像が明るくなる。`every`（何拍ごとか。4 で小節の頭だけ）、`offset`（最初の拍）、`decay`（戻るまでの長さ。拍の間隔に対する比）
+- **山場のフラッシュ**（型ではなく組み方）: 白の `solid` を山場の時刻から1拍だけ置き、`"out": { "preset": "fade", "dur": { "beat": 1 } }`。`opacity` は 0.5 以下、1本の中で繰り返さない（強い点滅は見る人の負担になる）
+- 歌詞・文字PV の作り込んだ演出は `jizura` レイヤーを使う。短いタイトルを `jizura` で出すと文字の並びと色がブランドから外れるので、タイトル・告知文は `text` とこの表の型で組む
+
+## 3D 空間（scene3d レイヤー）
+
+three.js で描く 3D 空間。文字を空間に置き、カメラをその中で動かす。背景は透明なので、下に `solid` や `video` を敷ける。見本は [examples/scene3d-patterns.spec.json](examples/scene3d-patterns.spec.json)（型の一覧）と、歌詞を追う実例 `Documents/ab-loveless/songs/headphone-girl/motion/bridge-3d.spec.json`。歌詞の並べ方とカメラの生成は [src/spec/lyrics3d.ts](src/spec/lyrics3d.ts)。計算は [src/remotion/motion3d.ts](src/remotion/motion3d.ts)、描画は [src/remotion/Scene3D.tsx](src/remotion/Scene3D.tsx)。
+
+- **座標**: 右手系・Y が上。既定のカメラは `[0, 0, 10]` から原点を見る。文字の `size` 1 = 1行の高さ 1
+- **camera.keys**: `{ t, pos, look, roll, fov, ease }` を時刻順に並べ、間を補間する。`"cut": true` のキーはその時刻に切り替える。同じ時刻に「動きの終点」と「cut」を並べると、「そこまで動いて、切り替える」になる
+- **camera.shake**: `{ t, amp, dur }`。衝撃の揺れ（`slam` が止まる時刻に合わせる）
+- **camera.pulse**: `{ push }`。拍ごとにカメラを前へ押す
+- **fov** は 16:9 での縦の画角。縦長の出力では横の見える幅を保つので、同じ Spec で 9x16 も出せる（文字は横幅に対して同じ大きさになる）
+- **items**（`kind`）:
+  - `text`: 文字。`at` `rot` `size`、`depth`（厚み）、`in` / `out`、`pulse`
+  - `points`: 空間に散らした点。`drift` で流す（カメラへ向けて流すと進んでいる感じになる）
+  - `grid`: 床の格子。`drift` で奥行き方向に流す
+  - `rain`: 降る線（雨）。`speed`（1秒に落ちる量）、`length`、`slant`（斜め）
+  - `lyrics`: 歌詞。`lrc`（＋音を曲の途中から切り出したときは `lrcStart`）か `lines` を渡すと、行ごとに文字を奥へ並べる（左右・上下は `seed` で散らし、`tilt` で左右交互に向ける）。長い行は `maxChars`（和文の文字数）で折り返す（ひらがなの後の漢字など語の切れ目を優先し、英単語の途中・句読点の前では折らない）。`[間奏]` のような行は前の行の終わりとして使う。`in` は歌い出しで入り終わるように前倒しで始まり、`out` は次の行にカメラが着く直前に終わる
+- **camera.follow**: `{ "item": "<lyrics の id>" }` でカメラが歌詞を追う。各行の歌い出しに着き（長い行ほど離れて全体を収める）、止まっている間は `drift` だけ前へ進み、`travel` で次の行へ飛ぶ（前の行を突き抜ける）。`side` / `roll` は行ごとに左右交互。`shake` で着いた瞬間に揺らす。次の行の入りは、カメラが飛び立ってから始まる。`keys` とは一緒に使えない
+  - `path`: `dive`（既定。奥へ並べて飛び込む）／`fall`（下へ並べて落ちていく）／`orbit`（止まっている間に行の周りを `sweep` 度回り込む。文字は正面向き）
+  - `cut: true`: 飛ばずに切り替える。入りの頭で次の行へ切り替え、前の行はそこで抜け終わる（山場の切り返し向け）
+- **区間ごとに見せ方を変える**: scene3d レイヤーを区間ごとに置き（`start` / `end`）、それぞれに lyrics（同じ `lrc`、同じ `start` / `end`）と `camera.follow` を持たせる。実例 `songs/out-of-the-dark/motion/lyric-3d-v2.spec.json`（Verse は fall、Pre は dive、サビは slam、Verse 3 は rain、Bridge は orbit、Final は cut）。区間の色は 2D の `solid` / `image` をレイヤーの下に時間で重ねる
+- カメラのすぐ前（距離 3 前後より近い）の文字と点は自動で薄くなる（突き抜けるとき画面を覆わない）
+- **text の in / out**（`by: "char"` で1文字ずつ）:
+
+| 型 | 入り | 抜け |
+|---|---|---|
+| `fly` | 奥から飛んでくる | カメラ側へ飛び去る |
+| `slam` | カメラ側から叩きつけて、ぴたりと止まる | 逆再生 |
+| `drop` | 上から落ちる | 逆再生 |
+| `spin` | 縦軸で回りながら現れる | 逆再生 |
+| `shatter` | 破片から組み上がる | 砕け散る |
+| `fade` | 不透明度だけ | 同じ |
+
+- **fade**（レイヤー）: `[始まり, 消える距離]`。遠くの物を薄くする（すり抜ける構成では、先の文字が早く見えすぎないようにする）
+- **seed**: 点の配置・破片の形と飛び方・揺れを決める。同じ seed なら同じ絵
+- 文字は1文字ずつテクスチャにした板（厚みは板の重ね）。本物の押し出し形状や光の反射が要るときは `plate`（Blender）を使う
+- scene3d を含む Spec だけ GPU 描画（ANGLE）で書き出す。含まない Spec の描画は変わらない
 
 ## シーン・ナレーション・音声（チュートリアル／紹介動画向け）
 
